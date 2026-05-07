@@ -1,0 +1,28 @@
+# Structured identifier catalog — schema: ../_schema/identifiers.schema.json
+#
+# Mirrors 03_identifiers.md. Every uniquely-identifying field a passive or
+# semi-passive observer can extract from this protocol gets one entry.
+
+protocol: <protocol-id>
+schema_version: "1.0"
+identifiers: []
+# Example entry (DELETE BEFORE COMMIT — replace with real entries):
+#
+# identifiers:
+#   - id: <id-tag>                            # kebab-case, stable
+#     name: <human-readable name>
+#     field: <protocol-defined field name>
+#     bit_width: 48
+#     allocation_authority: <ieee-oui | vendor | dynamic | spec-defined>
+#     spec_reference: <ref-tag §X.Y>
+#     stability: pseudo-static                 # permanent | pseudo-static | rotating | per-session | per-frame
+#     rotation_trigger: <if rotating: what triggers a new value>
+#     rotation_interval_typical: <observed rotation interval, with citation>
+#     privacy_class: linkable                  # strong | weak | linkable | context-dependent
+#     emission_controls: [<control-id>, <control-id>]   # cross-ref 04_emission_controls
+#     leakage_in_frames: [<frame-name-1>, <frame-name-2>]
+#     known_linkability:
+#       - target: <other-id-or-osint-source>
+#         method: <how the link is made>
+#         reference: <ref-tag>
+#     references: [<ref-tag-1>, <ref-tag-2>]

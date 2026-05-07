@@ -1,0 +1,36 @@
+% References for the <protocol> monograph.
+%
+% Every [ref:tag] in the .md files must resolve to an entry here. The lint
+% under ../_tools/lint.py validates this on every commit.
+%
+% Entry-type discipline:
+%   @misc       — IETF / 3GPP / IEEE / Bluetooth SIG / ETSI / ISO / FCC / FAA
+%                 specifications. Include a `note` with the spec revision and
+%                 a `url` pointing to the canonical source.
+%   @inproceedings — refereed conference papers (USENIX, S&P, NDSS, CCS, etc.).
+%   @article    — peer-reviewed journals.
+%   @techreport — NIST IR / SP, CISA reports, government technical reports.
+%   @misc       — CVE records (use `note = {CVSS x.x}` and `url` to the NVD entry).
+%
+% Do NOT include blog posts, news articles, or vendor marketing as primary cites.
+% News articles may appear as @misc with `howpublished = {news}` only when used
+% in §09 (open questions) as evidence of public awareness.
+
+% Example — replace with real entries:
+%
+% @misc{example-spec-rev,
+%   author       = {{Standards Body}},
+%   title        = {<Title of specification>},
+%   howpublished = {<Spec ID and revision>},
+%   year         = {YYYY},
+%   url          = {https://example.invalid/spec.pdf},
+%   note         = {Revision X.Y}
+% }
+%
+% @inproceedings{example-paper,
+%   author    = {Last, First and Last2, First2},
+%   title     = {<Paper title>},
+%   booktitle = {Proceedings of the XXXth USENIX Security Symposium},
+%   year      = {YYYY},
+%   url       = {https://example.invalid/paper.pdf}
+% }

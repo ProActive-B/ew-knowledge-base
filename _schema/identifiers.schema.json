@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ew-knowledge-base/_schema/identifiers.schema.json",
+  "title": "EW Protocol identifier (leak) catalog",
+  "description": "Structured mirror of 03_identifiers.md. One entry per uniquely-identifying field a passive or semi-passive observer can extract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "schema_version", "identifiers"],
+  "properties": {
+    "protocol": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "identifiers": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/identifier" }
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "field", "stability", "privacy_class", "spec_reference", "references"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "name": { "type": "string", "minLength": 2 },
+        "field": { "type": "string" },
+        "bit_width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "allocation_authority": {
+          "type": "string",
+          "enum": [
+            "ieee-oui",
+            "ieee-mam",
+            "ieee-oui36",
+            "vendor-private",
+            "dynamic",
+            "spec-defined",
+            "user-set",
+            "regulator-assigned"
+          ]
+        },
+        "spec_reference": {
+          "type": "string",
+          "description": "BibTeX-key plus section, e.g., bt-core-5-4 §5.4.1"
+        },
+        "stability": {
+          "type": "string",
+          "enum": ["permanent", "pseudo-static", "rotating", "per-session", "per-frame"]
+        },
+        "rotation_trigger": { "type": "string" },
+        "rotation_interval_typical": { "type": "string" },
+        "privacy_class": {
+          "type": "string",
+          "enum": ["strong", "weak", "linkable", "context-dependent"]
+        },
+        "emission_controls": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "leakage_in_frames": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "known_linkability": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["target", "method", "reference"],
+            "properties": {
+              "target": { "type": "string" },
+              "method": { "type": "string" },
+              "reference": { "type": "string" }
+            }
+          }
+        },
+        "references": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

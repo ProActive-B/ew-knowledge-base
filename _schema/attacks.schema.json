@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ew-knowledge-base/_schema/attacks.schema.json",
+  "title": "EW Protocol attack catalog",
+  "description": "Structured mirror of 05_attacks.md and 07_vulnerabilities.md. Validated by ../_tools/lint.py on every commit.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "schema_version", "attacks"],
+  "properties": {
+    "protocol": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "attacks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/attack" }
+    }
+  },
+  "$defs": {
+    "attack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "class", "severity", "first_disclosed", "preconditions", "impact", "references"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "name": { "type": "string", "minLength": 3 },
+        "class": {
+          "type": "string",
+          "enum": [
+            "eavesdrop",
+            "impersonation",
+            "dos",
+            "tracking",
+            "downgrade",
+            "pair-bypass",
+            "firmware-compromise",
+            "key-recovery",
+            "spoof",
+            "replay",
+            "jam",
+            "side-channel",
+            "supply-chain"
+          ]
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["critical", "high", "medium", "low", "informational"]
+        },
+        "first_disclosed": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["date", "venue", "reference"],
+          "properties": {
+            "date": { "type": "string", "format": "date" },
+            "venue": { "type": "string" },
+            "researchers": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "reference": {
+              "type": "string",
+              "description": "BibTeX key in references.bib"
+            }
+          }
+        },
+        "affected": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "spec_revisions": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "fixed_in": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "vendor_products": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "preconditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "impact": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["confidentiality", "integrity", "availability", "privacy"],
+          "properties": {
+            "confidentiality": { "$ref": "#/$defs/impactLevel" },
+            "integrity":       { "$ref": "#/$defs/impactLevel" },
+            "availability":    { "$ref": "#/$defs/impactLevel" },
+            "privacy":         { "$ref": "#/$defs/impactLevel" }
+          }
+        },
+        "cves": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^CVE-\\d{4}-\\d{4,7}$"
+          }
+        },
+        "defenses": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "detection_signature": {
+          "type": "string",
+          "description": "Free-text or rule-id reference. NEVER paste actual rule contents."
+        },
+        "references": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "impactLevel": {
+      "type": "string",
+      "enum": ["none", "partial", "total"]
+    }
+  }
+}

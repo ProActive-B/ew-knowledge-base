@@ -1,0 +1,35 @@
+# EW Knowledge Base — gitignore
+# This is a separate git repo from the parent workspace. Keep it that way.
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+
+# Python tooling
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+
+# Build artifacts (none expected — fail loud if any appear)
+*.pdf
+*.docx
+!figures/**/*.pdf
+
+# Lint cache
+.lint-cache/
+
+# Anything that looks like operational survey data — defense in depth
+*observations*.csv
+*findings*.json
+*specialist_findings*.json
+daily_brief_*.json
+daily_brief_*.md
+threat_register*
+risk_register*

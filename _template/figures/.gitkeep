@@ -1,0 +1,12 @@
+# Figures for the <protocol> monograph.
+#
+# Acceptable formats: SVG (preferred), PNG.
+# Naming: short-kebab-case matching the section it illustrates.
+#   01_layered_stack.svg
+#   05_<atk-id>.svg
+#   07_failure_mode_<class>.svg
+#
+# Source files (Mermaid, drawio, Graphviz, Inkscape) live alongside the
+# rendered output where reasonable. CC-BY 4.0 attribution required if the
+# figure is redrawn from a copyrighted source — note the source in the
+# figure's caption AND in references.bib.

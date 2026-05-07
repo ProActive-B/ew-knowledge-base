@@ -1,0 +1,37 @@
+# Structured attack catalog — schema: ../_schema/attacks.schema.json
+#
+# Every entry mirrors a section in 05_attacks.md and 07_vulnerabilities.md.
+# The narrative in those .md files is for human readers; this file is for
+# downstream tooling (MCP server, cross-protocol analysis, joins against
+# vulns.duckdb).
+
+protocol: <protocol-id>           # matches the folder name (lowercase, hyphenated)
+schema_version: "1.0"
+attacks: []
+# Example entry (DELETE BEFORE COMMIT — replace with real entries):
+#
+# attacks:
+#   - id: <atk-id>                            # short, stable, kebab-case
+#     name: <human-readable name>
+#     class: eavesdrop                        # see _schema for enum
+#     severity: high                          # critical | high | medium | low
+#     first_disclosed:
+#       date: YYYY-MM-DD
+#       venue: <conference / paper / advisory>
+#       researchers: [<name1>, <name2>]
+#       reference: <ref-tag-in-references.bib>
+#     affected:
+#       spec_revisions: ["<spec-rev-1>", "<spec-rev-2>"]
+#       fixed_in: ["<spec-rev-3>"]
+#     preconditions:
+#       - <bullet>
+#       - <bullet>
+#     impact:
+#       confidentiality: <none | partial | total>
+#       integrity:       <none | partial | total>
+#       availability:    <none | partial | total>
+#       privacy:         <none | partial | total>
+#     cves: ["CVE-YYYY-NNNNN"]
+#     defenses: [<defense-id>, <defense-id>]   # cross-ref defenses.yaml
+#     detection_signature: <free-text or rule-id reference>
+#     references: [<ref-tag-1>, <ref-tag-2>]

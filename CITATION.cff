@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+title: EW Protocol Knowledge Base
+message: >-
+  If you use this knowledge base in academic work, regulatory filings, or
+  derivative documentation, please cite it using the metadata below.
+type: dataset
+authors:
+  - name: EW Protocol Knowledge Base contributors
+license:
+  - CC-BY-4.0
+  - Apache-2.0
+repository-code: 'https://example.invalid/ew-knowledge-base'
+url: 'https://example.invalid/ew-knowledge-base'
+abstract: >-
+  Per-protocol monographs documenting the radio-frequency electromagnetic-
+  warfare attack surface of widely-deployed wireless protocols. Each monograph
+  explains the protocol fully, enumerates the identifiers it leaks, catalogs
+  published attacks and defenses, and recommends mitigations across vendor,
+  integrator, operator, and end-user roles.
+keywords:
+  - electronic warfare
+  - wireless protocols
+  - privacy
+  - bluetooth
+  - tpms
+  - wifi
+  - cellular
+  - rke
+  - drone-rid
+  - gps
+  - ads-b
+  - ais
+  - v2x
+  - 802.15.4
+  - lorawan
+  - z-wave
