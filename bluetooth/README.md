@@ -73,6 +73,7 @@ Bibliography: [`references.bib`](references.bib).
 - 2026-05-07: §01 drafted by rf-bluetooth-specialist, 6 distinct citations
   (bt-core-5-4, bt-assigned-numbers, bt-sig-market-2024, haartsen2000bluetooth,
   becker2019ble, antonioli2019knob), 2815 words, 0 open TODOs.
+- 2026-05-07: §02 drafted by rf-bluetooth-specialist, 9 citations, 4 open TODOs.
 
 ## Maintainers
 
