@@ -74,6 +74,7 @@ Bibliography: [`references.bib`](references.bib).
   (bt-core-5-4, bt-assigned-numbers, bt-sig-market-2024, haartsen2000bluetooth,
   becker2019ble, antonioli2019knob), 2815 words, 0 open TODOs.
 - 2026-05-07: §02 drafted by rf-bluetooth-specialist, 9 citations, 4 open TODOs.
+- 2026-05-07: §03 drafted by rf-bluetooth-specialist, 38 identifiers cataloged, 13 distinct citations, 2 open TODOs (BD_ADDR/Wi-Fi MAC cross-chipset offset citation; §02 CTEInfo errata verification).
 
 ## Maintainers
 

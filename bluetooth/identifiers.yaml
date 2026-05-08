@@ -1,6 +1,920 @@
 # Bluetooth identifier catalog — schema: ../_schema/identifiers.schema.json
-# Mirrors 03_identifiers.md. Populated continuously as §03 is authored.
+# Mirrors 03_identifiers.md. Every uniquely-identifying field a passive or
+# semi-passive observer can extract from the Bluetooth stack gets one entry.
 
 protocol: bluetooth
 schema_version: "1.0"
-identifiers: []
+identifiers:
+
+  # ── BR/EDR identifiers ────────────────────────────────────────────────────
+
+  - id: bd-addr
+    name: Bluetooth Device Address
+    field: BD_ADDR
+    bit_width: 48
+    allocation_authority: ieee-oui
+    spec_reference: "bt-core-5-4 Vol 2 Part B §6.4"
+    stability: permanent
+    privacy_class: strong
+    emission_controls:
+      - discoverable-mode-control
+      - non-discoverable-mode
+    leakage_in_frames:
+      - FHS packet
+      - Access Code (LAP portion)
+      - ADV_IND
+      - ADV_DIRECT_IND
+      - ADV_NONCONN_IND
+      - ADV_SCAN_IND
+      - SCAN_REQ
+      - SCAN_RSP
+      - CONNECT_IND
+    known_linkability:
+      - target: ieee-oui-registry
+        method: Upper 24 bits (NAP+UAP) map to a registered vendor OUI
+        reference: bt-assigned-numbers
+      - target: wifi-mac-address
+        method: Same chipset OUI block; lower byte often differs by 1-3; cross-protocol correlation
+        reference: rfc7844
+      - target: clock-offset
+        method: Same BD_ADDR will present monotonically advancing clock offset enabling re-identification
+        reference: bt-core-5-4
+    references:
+      - bt-core-5-4
+      - bt-assigned-numbers
+      - antonioli2020bias
+      - seri2017blueborne
+
+  - id: lap
+    name: Lower Address Part
+    field: LAP
+    bit_width: 24
+    allocation_authority: ieee-oui
+    spec_reference: "bt-core-5-4 Vol 2 Part B §6.3"
+    stability: permanent
+    privacy_class: linkable
+    emission_controls:
+      - non-discoverable-mode
+    leakage_in_frames:
+      - Access Code
+      - FHS packet
+    known_linkability:
+      - target: bd-addr
+        method: LAP is the lower 24 bits of BD_ADDR; combined with UAP and NAP reconstructs full address
+        reference: bt-core-5-4
+      - target: uap
+        method: LAP from Access Code + UAP from HEC brute-force + NAP from FHS = full BD_ADDR
+        reference: bt-core-5-4
+    references:
+      - bt-core-5-4
+
+  - id: uap
+    name: Upper Address Part
+    field: UAP
+    bit_width: 8
+    allocation_authority: ieee-oui
+    spec_reference: "bt-core-5-4 Vol 2 Part B §6.4"
+    stability: permanent
+    privacy_class: linkable
+    emission_controls: []
+    leakage_in_frames:
+      - Packet Header (via HEC initialization seed)
+    known_linkability:
+      - target: bd-addr
+        method: UAP recoverable by 256-value brute-force of HEC initialization seed; completes OUI with NAP
+        reference: bt-core-5-4
+      - target: ieee-oui-registry
+        method: UAP combined with NAP forms the full 24-bit OUI mapped to a vendor
+        reference: bt-assigned-numbers
+    references:
+      - bt-core-5-4
+      - bt-assigned-numbers
+
+  - id: nap
+    name: Non-significant Address Part
+    field: NAP
+    bit_width: 16
+    allocation_authority: ieee-oui
+    spec_reference: "bt-core-5-4 Vol 2 Part B §6.5.1.4"
+    stability: permanent
+    privacy_class: weak
+    emission_controls:
+      - discoverable-mode-control
+      - non-discoverable-mode
+    leakage_in_frames:
+      - FHS packet
+    known_linkability:
+      - target: ieee-oui-registry
+        method: NAP is the top 2 bytes of the OUI; combined with UAP identifies the manufacturer
+        reference: bt-assigned-numbers
+    references:
+      - bt-core-5-4
+      - bt-assigned-numbers
+
+  - id: class-of-device
+    name: Class of Device
+    field: Class_of_Device
+    bit_width: 24
+    allocation_authority: spec-defined
+    spec_reference: "bt-core-5-4 Vol 2 Part B §6.5.1.4"
+    stability: pseudo-static
+    privacy_class: weak
+    emission_controls:
+      - discoverable-mode-control
+      - hci-write-cod
+    leakage_in_frames:
+      - FHS packet
+      - EIR (Extended Inquiry Response)
+    known_linkability:
+      - target: bd-addr
+        method: CoD + OUI provides a discriminating device-class fingerprint that narrows device model
+        reference: bt-assigned-numbers
+    references:
+      - bt-core-5-4
+      - bt-assigned-numbers
+
+  - id: bd-friendly-name
+    name: BR/EDR Friendly Name
+    field: Bluetooth_Device_Name
+    allocation_authority: user-set
+    spec_reference: "bt-core-5-4 Vol 3 Part C §8.3"
+    stability: pseudo-static
+    privacy_class: context-dependent
+    emission_controls:
+      - hci-write-local-name
+      - discoverable-mode-control
+      - non-discoverable-mode
+    leakage_in_frames:
+      - EIR (Extended Inquiry Response)
+      - Remote_Name_Request response
+    known_linkability:
+      - target: le-local-name
+        method: Device name is typically the same across BR/EDR EIR and LE Local Name AD type
+        reference: bt-core-5-4
+      - target: wifi-ssid-hotspot
+        method: Hotspot SSID frequently matches device Bluetooth name on smartphones
+        reference: becker2019ble
+    references:
+      - bt-core-5-4
+      - becker2019ble
+
+  - id: eir-service-uuids
+    name: EIR Service UUID List
+    field: EIR_Service_UUIDs
+    allocation_authority: spec-defined
+    spec_reference: "bt-core-5-4 Vol 3 Part C §8"
+    stability: pseudo-static
+    privacy_class: weak
+    emission_controls:
+      - hci-write-extended-inquiry-response
+      - discoverable-mode-control
+    leakage_in_frames:
+      - EIR (Extended Inquiry Response)
+    known_linkability:
+      - target: class-of-device
+        method: CoD + OUI + service UUIDs constitutes a fine-grained device-class fingerprint
+        reference: bt-assigned-numbers
+    references:
+      - bt-core-5-4
+      - bt-assigned-numbers
+
+  - id: eir-manufacturer-data
+    name: EIR Manufacturer Specific Data
+    field: EIR_Manufacturer_Specific_Data
+    allocation_authority: vendor-private
+    spec_reference: "bt-core-5-4 Vol 3 Part C §8.1.4"
+    stability: pseudo-static
+    privacy_class: linkable
+    emission_controls:
+      - hci-write-extended-inquiry-response
+      - discoverable-mode-control
+    leakage_in_frames:
+      - EIR (Extended Inquiry Response)
+    known_linkability:
+      - target: le-manufacturer-data
+        method: Same Company Identifier and payload structure appear in both BR/EDR EIR and LE advertising on dual-mode devices enabling cross-interface linkage
+        reference: bt-assigned-numbers
+      - target: bd-addr
+        method: Company Identifier maps to the same vendor as the OUI in BD_ADDR
+        reference: bt-assigned-numbers
+    references:
+      - bt-core-5-4
+      - bt-assigned-numbers
+      - heinrich2021openhaystack
+
+  - id: clock-offset
+    name: Clock Offset
+    field: CLK27-2
+    bit_width: 26
+    allocation_authority: dynamic
+    spec_reference: "bt-core-5-4 Vol 2 Part B §6.5.1.4"
+    stability: per-session
+    privacy_class: weak
+    emission_controls:
+      - discoverable-mode-control
+      - non-discoverable-mode
+    leakage_in_frames:
+      - FHS packet
+    known_linkability:
+      - target: bd-addr
+        method: Monotonically advancing clock offset corroborates device re-identification across encounters
+        reference: bt-core-5-4
+    references:
+      - bt-core-5-4
+
+  - id: lmp-version
+    name: LMP Version and Manufacturer ID
+    field: LMP_version_res
+    allocation_authority: spec-defined
+    spec_reference: "bt-core-5-4 Vol 2 Part C §4.36"
+    stability: pseudo-static
+    privacy_class: weak
+    emission_controls:
+      - connection-required
+    leakage_in_frames:
+      - LMP_version_res (in-connection LMP PDU)
+      - HCI_Read_Remote_Version_Information response
+    known_linkability:
+      - target: hci-vendor-fingerprint
+        method: Same Company Identifier and subversion appear in LMP_version_res and HCI_Read_Local_Version_Information
+        reference: bt-core-5-4
+      - target: le-feature-set
+        method: LMP version + LL feature bitmask together pinpoint controller chipset and firmware version
+        reference: garbelini2021braktooth
+    references:
+      - bt-core-5-4
+      - bt-assigned-numbers
+      - garbelini2021braktooth
+      - antonioli2019knob
+
+  # ── LE air-interface identifiers ─────────────────────────────────────────
+
+  - id: le-public-address
+    name: LE Public Device Address
+    field: Public_Device_Address
+    bit_width: 48
+    allocation_authority: ieee-oui
+    spec_reference: "bt-core-5-4 Vol 6 Part B §1.3.1"
+    stability: permanent
+    privacy_class: strong
+    emission_controls:
+      - le-address-type-selection
+      - advertising-disable
+    leakage_in_frames:
+      - ADV_IND
+      - ADV_DIRECT_IND
+      - ADV_NONCONN_IND
+      - ADV_SCAN_IND
+      - SCAN_REQ
+      - SCAN_RSP
+      - CONNECT_IND
+      - AUX_ADV_IND
+    known_linkability:
+      - target: ieee-oui-registry
+        method: Upper 24 bits form the OUI; maps to manufacturer
+        reference: bt-assigned-numbers
+      - target: wifi-mac-address
+        method: Same chipset OUI block; cross-protocol correlation
+        reference: rfc7844
+    references:
+      - bt-core-5-4
+      - bt-assigned-numbers
+      - becker2019ble
+
+  - id: le-random-static
+    name: LE Random Static Address
+    field: Random_Static_Address
+    bit_width: 48
+    allocation_authority: dynamic
+    spec_reference: "bt-core-5-4 Vol 6 Part B §1.3.2.1"
+    stability: pseudo-static
+    rotation_trigger: Device reset or explicit host regeneration via HCI_LE_Set_Random_Address
+    rotation_interval_typical: "No mandatory interval; may never rotate — Becker et al. (2019) measured persistent non-rotation across observation periods [ref:becker2019ble]"
+    privacy_class: linkable
+    emission_controls:
+      - le-address-type-selection
+      - hci-set-random-address
+      - advertising-disable
+    leakage_in_frames:
+      - ADV_IND
+      - ADV_DIRECT_IND
+      - ADV_NONCONN_IND
+      - ADV_SCAN_IND
+      - SCAN_REQ
+      - SCAN_RSP
+      - CONNECT_IND
+    known_linkability:
+      - target: le-local-name
+        method: Stable name in AdvData persists across address rotations enabling cross-session linkage
+        reference: becker2019ble
+    references:
+      - bt-core-5-4
+      - becker2019ble
+
+  - id: le-rpa
+    name: Resolvable Private Address
+    field: Resolvable_Private_Address
+    bit_width: 48
+    allocation_authority: dynamic
+    spec_reference: "bt-core-5-4 Vol 6 Part B §1.3.2.2"
+    stability: rotating
+    rotation_trigger: Expiry of the configurable RPA timeout timer (HCI_LE_Set_Resolvable_Private_Address_Timeout)
+    rotation_interval_typical: "15 minutes default per Core 5.4 §10.7.2.2 [ref:bt-core-5-4]; Becker et al. (2019) showed real-world rotation is insufficient against payload-correlation adversaries [ref:becker2019ble]"
+    privacy_class: context-dependent
+    emission_controls:
+      - le-rpa-enable
+      - hci-set-rpa-timeout
+      - ll-privacy-mode
+      - payload-rotation-discipline
+    leakage_in_frames:
+      - ADV_IND
+      - ADV_DIRECT_IND
+      - ADV_NONCONN_IND
+      - ADV_SCAN_IND
+      - SCAN_REQ
+      - SCAN_RSP
+      - CONNECT_IND
+      - AUX_ADV_IND
+    known_linkability:
+      - target: le-local-name
+        method: Stable Local Name in AdvData survives RPA rotation; enables cross-rotation re-identification
+        reference: becker2019ble
+      - target: le-manufacturer-data
+        method: Stable Company Identifier and payload structure in Manufacturer Specific Data survives rotation
+        reference: becker2019ble
+      - target: le-irk
+        method: Possession of IRK enables resolution of all past and future RPAs from this device
+        reference: bt-core-5-4
+    references:
+      - bt-core-5-4
+      - becker2019ble
+      - heinrich2021openhaystack
+      - heinrich2022airguard
+
+  - id: le-non-resolvable-private
+    name: LE Random Non-Resolvable Private Address
+    field: Random_Non-Resolvable_Private_Address
+    bit_width: 48
+    allocation_authority: dynamic
+    spec_reference: "bt-core-5-4 Vol 6 Part B §1.3.2.3"
+    stability: rotating
+    rotation_trigger: Host-initiated address regeneration; no mandatory interval specified
+    rotation_interval_typical: "Implementation-defined; no spec-mandated interval [ref:bt-core-5-4]"
+    privacy_class: strong
+    emission_controls:
+      - le-address-type-selection
+      - hci-set-random-address
+      - payload-rotation-discipline
+    leakage_in_frames:
+      - ADV_NONCONN_IND
+      - ADV_IND
+    known_linkability:
+      - target: le-local-name
+        method: Stable payload fields survive address rotation even for non-resolvable addresses
+        reference: becker2019ble
+    references:
+      - bt-core-5-4
+      - becker2019ble
+
+  - id: le-irk
+    name: Identity Resolving Key
+    field: IRK
+    bit_width: 128
+    allocation_authority: dynamic
+    spec_reference: "bt-core-5-4 Vol 3 Part H §3.6.1"
+    stability: permanent
+    privacy_class: strong
+    emission_controls:
+      - le-secure-connections-pairing
+      - irk-distribution-flag
+    leakage_in_frames:
+      - SMP Identity Information PDU (code 0x08, during bonding key distribution)
+    known_linkability:
+      - target: le-rpa
+        method: Possession of IRK allows resolution of all past and future RPAs generated by the device
+        reference: bt-core-5-4
+      - target: le-public-address
+        method: IRK distribution also discloses the device Identity Address (the address the RPA masks)
+        reference: bt-core-5-4
+    references:
+      - bt-core-5-4
+      - antonioli2020bias
+      - antonioli2019knob
+
+  - id: le-access-address
+    name: LE Connection Access Address
+    field: Access_Address
+    bit_width: 32
+    allocation_authority: dynamic
+    spec_reference: "bt-core-5-4 Vol 6 Part B §2.3.3.1"
+    stability: per-session
+    privacy_class: linkable
+    emission_controls:
+      - connection-lifetime-control
+    leakage_in_frames:
+      - CONNECT_IND
+      - LE Data channel PDU (all data PDUs in the connection)
+    known_linkability:
+      - target: le-initiator-address
+        method: AA combined with InitA and AdvA from CONNECT_IND forms a complete session record
+        reference: bt-core-5-4
+      - target: le-conn-params
+        method: AA + channel map + hop increment from CONNECT_IND enables traffic injection
+        reference: cayre2021injectable
+    references:
+      - bt-core-5-4
+      - cayre2021injectable
+
+  - id: le-target-address
+    name: LE Target Address in ADV_DIRECT_IND
+    field: TargetA
+    bit_width: 48
+    allocation_authority: dynamic
+    spec_reference: "bt-core-5-4 Vol 6 Part B §2.3.1.2"
+    stability: pseudo-static
+    privacy_class: linkable
+    emission_controls:
+      - adv-type-selection
+      - le-rpa-enable
+    leakage_in_frames:
+      - ADV_DIRECT_IND
+      - AUX_ADV_IND (directed)
+    known_linkability:
+      - target: le-public-address
+        method: If TargetA is public, it directly identifies the Central device to all observers
+        reference: bt-core-5-4
+      - target: le-rpa
+        method: Even if TargetA is RPA, the bond assertion between AdvA and TargetA narrows the anonymity set
+        reference: bt-core-5-4
+    references:
+      - bt-core-5-4
+
+  - id: le-initiator-address
+    name: LE Initiator Address in CONNECT_IND
+    field: InitA
+    bit_width: 48
+    allocation_authority: dynamic
+    spec_reference: "bt-core-5-4 Vol 6 Part B §2.3.3.1"
+    stability: rotating
+    rotation_trigger: RPA rotation timer expiry if Central uses RPA; otherwise pseudo-static
+    rotation_interval_typical: "15 minutes if Central uses RPA per Core 5.4 §10.7.2.2 [ref:bt-core-5-4]"
+    privacy_class: linkable
+    emission_controls:
+      - le-rpa-enable
+      - ll-privacy-mode
+    leakage_in_frames:
+      - CONNECT_IND
+      - AUX_CONNECT_REQ
+    known_linkability:
+      - target: le-access-address
+        method: InitA + AdvA + AA form a session-level proximity record
+        reference: bt-core-5-4
+    references:
+      - bt-core-5-4
+      - becker2019ble
+
+  - id: le-scanner-address
+    name: LE Scanner Address in SCAN_REQ
+    field: ScanA
+    bit_width: 48
+    allocation_authority: dynamic
+    spec_reference: "bt-core-5-4 Vol 6 Part B §2.3.2.1"
+    stability: rotating
+    rotation_trigger: RPA rotation timer expiry if Scanner uses RPA; otherwise pseudo-static
+    rotation_interval_typical: "15 minutes if RPA per Core 5.4 §10.7.2.2 [ref:bt-core-5-4]"
+    privacy_class: linkable
+    emission_controls:
+      - passive-scan-mode
+      - le-rpa-enable
+    leakage_in_frames:
+      - SCAN_REQ
+    known_linkability:
+      - target: le-public-address
+        method: ScanA + AdvA form a witnessed proximity pair asserting scanner was in range of advertiser at timestamp T
+        reference: bt-core-5-4
+    references:
+      - bt-core-5-4
+      - becker2019ble
+
+  - id: le-local-name
+    name: LE Local Name AD Type
+    field: Local_Name_AD
+    allocation_authority: user-set
+    spec_reference: "bt-core-5-4 Vol 3 Part C §11.1"
+    stability: pseudo-static
+    privacy_class: context-dependent
+    emission_controls:
+      - hci-set-advertising-data
+      - name-omission-policy
+      - payload-rotation-discipline
+    leakage_in_frames:
+      - ADV_IND
+      - ADV_SCAN_IND
+      - SCAN_RSP
+      - AUX_ADV_IND
+    known_linkability:
+      - target: le-rpa
+        method: Stable Local Name survives RPA rotation; enables cross-rotation device tracking
+        reference: becker2019ble
+      - target: wifi-ssid-hotspot
+        method: Hotspot SSID frequently matches Bluetooth Local Name on smartphones
+        reference: becker2019ble
+    references:
+      - bt-core-5-4
+      - becker2019ble
+      - heinrich2022airguard
+
+  - id: le-service-uuids
+    name: LE Service UUID AD Types
+    field: Service_UUID_AD
+    allocation_authority: spec-defined
+    spec_reference: "bt-core-5-4 Vol 3 Part C §11.1"
+    stability: pseudo-static
+    privacy_class: weak
+    emission_controls:
+      - hci-set-advertising-data
+      - service-uuid-omission-policy
+    leakage_in_frames:
+      - ADV_IND
+      - ADV_SCAN_IND
+      - SCAN_RSP
+      - AUX_ADV_IND
+    known_linkability:
+      - target: le-manufacturer-data
+        method: Service UUID list combined with Company Identifier forms a discriminating device fingerprint
+        reference: bt-assigned-numbers
+    references:
+      - bt-core-5-4
+      - bt-assigned-numbers
+      - becker2019ble
+
+  - id: le-manufacturer-data
+    name: LE Manufacturer Specific Data AD Type
+    field: Manufacturer_Specific_Data_AD
+    allocation_authority: vendor-private
+    spec_reference: "bt-core-5-4 Vol 3 Part C §11.1"
+    stability: pseudo-static
+    privacy_class: linkable
+    emission_controls:
+      - hci-set-advertising-data
+      - manufacturer-data-omission-policy
+    leakage_in_frames:
+      - ADV_IND
+      - ADV_SCAN_IND
+      - SCAN_RSP
+      - AUX_ADV_IND
+    known_linkability:
+      - target: le-rpa
+        method: Stable Company Identifier and payload structure survive RPA rotation; enables cross-rotation linkage
+        reference: becker2019ble
+      - target: eir-manufacturer-data
+        method: Same Company Identifier appears in both BR/EDR EIR and LE advertising on dual-mode devices
+        reference: heinrich2021openhaystack
+    references:
+      - bt-core-5-4
+      - bt-assigned-numbers
+      - becker2019ble
+      - heinrich2021openhaystack
+      - heinrich2022airguard
+
+  - id: le-tx-power
+    name: LE TX Power Level AD Type
+    field: TX_Power_Level_AD
+    bit_width: 8
+    allocation_authority: vendor-private
+    spec_reference: "bt-core-5-4 Vol 3 Part C §11.1"
+    stability: pseudo-static
+    privacy_class: weak
+    emission_controls:
+      - hci-set-advertising-data
+      - tx-power-omission-policy
+    leakage_in_frames:
+      - ADV_IND
+      - ADV_SCAN_IND
+      - SCAN_RSP
+      - AUX_ADV_IND
+    known_linkability:
+      - target: le-manufacturer-data
+        method: TX Power combined with advertising interval and payload contributes to multi-factor device fingerprint
+        reference: becker2019ble
+    references:
+      - bt-core-5-4
+      - becker2019ble
+
+  - id: le-channel-map
+    name: LE Channel Map in CONNECT_IND
+    field: ChM
+    bit_width: 37
+    allocation_authority: dynamic
+    spec_reference: "bt-core-5-4 Vol 6 Part B §2.3.3.1"
+    stability: per-session
+    privacy_class: weak
+    emission_controls:
+      - hci-le-set-host-channel-classification
+    leakage_in_frames:
+      - CONNECT_IND
+      - AUX_CONNECT_REQ
+    known_linkability:
+      - target: le-conn-params
+        method: Channel Map + hop increment from CONNECT_IND enables data-channel hop prediction
+        reference: cayre2021injectable
+    references:
+      - bt-core-5-4
+      - cayre2021injectable
+
+  - id: le-conn-params
+    name: LE Connection Parameters in CONNECT_IND
+    field: LLData_connection_parameters
+    allocation_authority: dynamic
+    spec_reference: "bt-core-5-4 Vol 6 Part B §2.3.3.1"
+    stability: per-session
+    privacy_class: weak
+    emission_controls:
+      - connection-parameter-negotiation
+    leakage_in_frames:
+      - CONNECT_IND
+      - AUX_CONNECT_REQ
+    known_linkability:
+      - target: le-access-address
+        method: Connection Interval + Hop + Channel Map enable precise hop-sequence prediction for injection
+        reference: cayre2021injectable
+    references:
+      - bt-core-5-4
+      - becker2019ble
+      - cayre2021injectable
+
+  - id: le-feature-set
+    name: LE Feature Bitmask
+    field: LL_FEATURE_REQ_RSP_FeatureSet
+    bit_width: 64
+    allocation_authority: spec-defined
+    spec_reference: "bt-core-5-4 Vol 6 Part B §2.4.2"
+    stability: permanent
+    privacy_class: weak
+    emission_controls:
+      - connection-required
+    leakage_in_frames:
+      - LE Control PDU (LL_FEATURE_REQ opcode 0x09)
+      - LE Control PDU (LL_FEATURE_RSP opcode 0x0A)
+    known_linkability:
+      - target: lmp-version
+        method: LL feature bitmask + LMP version together pinpoint controller chipset and firmware version
+        reference: garbelini2021braktooth
+    references:
+      - bt-core-5-4
+      - garbelini2021braktooth
+
+  - id: le-llid-pattern
+    name: LE LLID and NESN/SN Traffic Pattern
+    field: LLID_NESN_SN
+    bit_width: 4
+    allocation_authority: spec-defined
+    spec_reference: "bt-core-5-4 Vol 6 Part B §2.4.1"
+    stability: per-frame
+    privacy_class: weak
+    emission_controls: []
+    leakage_in_frames:
+      - LE Data channel PDU
+    known_linkability:
+      - target: le-access-address
+        method: NESN/SN alternating pattern combined with known AA enables malicious packet injection with correct sequence numbering
+        reference: cayre2021injectable
+    references:
+      - bt-core-5-4
+      - cayre2021injectable
+      - rfc7844
+
+  - id: le-advertising-set-id
+    name: LE Advertising Set ID (ADI SID)
+    field: AdvDataInfo_SID
+    bit_width: 4
+    allocation_authority: dynamic
+    spec_reference: "bt-core-5-4 Vol 6 Part B §2.3.4.9"
+    stability: pseudo-static
+    privacy_class: linkable
+    emission_controls:
+      - ext-adv-set-minimization
+    leakage_in_frames:
+      - ADV_EXT_IND
+      - AUX_ADV_IND
+      - AUX_SYNC_IND
+      - AUX_CHAIN_IND
+    known_linkability:
+      - target: le-public-address
+        method: SID combined with AdvA identifies a specific advertising set per device across channel transitions
+        reference: bt-core-5-4
+    references:
+      - bt-core-5-4
+
+  - id: le-cte-info
+    name: LE CTEInfo Direction-Finding Field
+    field: CTEInfo
+    bit_width: 8
+    allocation_authority: spec-defined
+    spec_reference: "bt-core-5-4 Vol 6 Part B §2.3.4.9"
+    stability: pseudo-static
+    privacy_class: weak
+    emission_controls:
+      - hci-le-set-connectionless-cte-transmit-enable
+    leakage_in_frames:
+      - ADV_EXT_IND
+      - AUX_ADV_IND
+      - LE Data channel PDU (connection-oriented CTE)
+    known_linkability:
+      - target: le-advertising-set-id
+        method: CTE type and length combined with advertising set parameters fingerprint the device's antenna array configuration
+        reference: bt-core-5-4
+    references:
+      - bt-core-5-4
+
+  # ── LE Audio identifiers ──────────────────────────────────────────────────
+
+  - id: le-audio-bis-id
+    name: LE Audio BIS Index
+    field: BIS_Index
+    bit_width: 8
+    allocation_authority: dynamic
+    spec_reference: "bt-core-5-4 Vol 6 Part B §2.7"
+    stability: per-session
+    privacy_class: weak
+    emission_controls:
+      - le-audio-bis-controls
+    leakage_in_frames:
+      - BIS Data PDU
+      - AUX_SYNC_IND
+    known_linkability:
+      - target: le-audio-broadcast-id
+        method: BIS index combined with BIG Access Address identifies a specific audio stream; Broadcast_ID identifies the source
+        reference: bt-core-5-4
+    references:
+      - bt-core-5-4
+
+  - id: le-audio-broadcast-id
+    name: LE Audio Broadcast ID
+    field: Broadcast_ID
+    bit_width: 24
+    allocation_authority: dynamic
+    spec_reference: "bt-core-5-4 Vol 6 Part B §4.4.2"
+    stability: pseudo-static
+    rotation_trigger: New broadcast session initiated by the Broadcaster
+    rotation_interval_typical: "Stable for the lifetime of a broadcast session; implementation-defined across sessions [ref:bt-core-5-4]"
+    privacy_class: weak
+    emission_controls:
+      - broadcast-id-session-refresh
+    leakage_in_frames:
+      - AUX_ADV_IND
+      - AUX_SYNC_IND
+    known_linkability:
+      - target: le-public-address
+        method: Broadcast_ID combined with Broadcaster AdvA enables tracking of a specific Auracast source
+        reference: bt-core-5-4
+    references:
+      - bt-core-5-4
+
+  - id: le-audio-broadcast-code
+    name: LE Audio Broadcast Code
+    field: Broadcast_Code
+    bit_width: 128
+    allocation_authority: user-set
+    spec_reference: "bt-core-5-4 Vol 6 Part B §4.4.2"
+    stability: permanent
+    privacy_class: strong
+    emission_controls:
+      - broadcast-code-out-of-band-distribution
+      - broadcast-code-rotation-policy
+    leakage_in_frames: []
+    known_linkability:
+      - target: le-audio-bis-id
+        method: Possession of Broadcast_Code enables decryption of all BIS streams in the BIG
+        reference: bt-core-5-4
+    references:
+      - bt-core-5-4
+
+  - id: le-audio-cis-id
+    name: LE Audio CIS_ID and CIG_ID
+    field: CIS_ID_CIG_ID
+    bit_width: 16
+    allocation_authority: dynamic
+    spec_reference: "bt-core-5-4 Vol 6 Part B §2.6"
+    stability: per-session
+    privacy_class: weak
+    emission_controls:
+      - connection-lifetime-control
+    leakage_in_frames:
+      - LE Control PDU (LL_CIS_REQ opcode 0x1C)
+      - CIS Data PDU
+    known_linkability:
+      - target: le-access-address
+        method: CIG_ID + CIS_ID within a known connection AA identifies specific audio stream pairs
+        reference: bt-core-5-4
+    references:
+      - bt-core-5-4
+
+  # ── Mesh identifiers ──────────────────────────────────────────────────────
+
+  - id: mesh-unicast-address
+    name: Bluetooth Mesh Unicast Address
+    field: Unicast_Address
+    bit_width: 15
+    allocation_authority: dynamic
+    spec_reference: "bt-core-5-4 Vol 3 Part S §3.4.2"
+    stability: permanent
+    privacy_class: linkable
+    emission_controls:
+      - mesh-reprovisioning
+    leakage_in_frames:
+      - ADV_NONCONN_IND (Mesh Network PDU)
+    known_linkability:
+      - target: mesh-network-id
+        method: Unicast Address in cleartext network PDU header combined with NID maps the full mesh node set for a subnet
+        reference: bt-core-5-4
+    references:
+      - bt-core-5-4
+
+  - id: mesh-network-id
+    name: Bluetooth Mesh Network ID and NID
+    field: NID
+    bit_width: 7
+    allocation_authority: dynamic
+    spec_reference: "bt-core-5-4 Vol 3 Part S §3.8.6"
+    stability: pseudo-static
+    rotation_trigger: NetKey rotation via Key Refresh Procedure
+    rotation_interval_typical: "Operationally complex; typically infrequent — months to years between key refreshes in deployed networks [ref:bt-core-5-4]"
+    privacy_class: linkable
+    emission_controls:
+      - mesh-key-refresh
+    leakage_in_frames:
+      - ADV_NONCONN_IND (Mesh Network PDU header)
+    known_linkability:
+      - target: mesh-unicast-address
+        method: NID groups all PDUs from the same subnet; combined with Unicast Addresses maps the network topology
+        reference: bt-core-5-4
+    references:
+      - bt-core-5-4
+
+  - id: mesh-iv-index
+    name: Bluetooth Mesh IV Index
+    field: IV_Index
+    bit_width: 32
+    allocation_authority: dynamic
+    spec_reference: "bt-core-5-4 Vol 3 Part S §3.8.4"
+    stability: pseudo-static
+    rotation_trigger: IV Update Procedure (mandatory minimum once per 96 weeks)
+    rotation_interval_typical: "Minimum once per 96 weeks (mandatory); at most once per 96 hours [ref:bt-core-5-4]"
+    privacy_class: weak
+    emission_controls:
+      - mesh-iv-update-control
+    leakage_in_frames:
+      - Mesh Secure Network Beacon (AUX_SYNC_IND or ADV_NONCONN_IND)
+    known_linkability:
+      - target: mesh-network-id
+        method: IV Index combined with Network ID provides a deployment-age estimate for the mesh network
+        reference: bt-core-5-4
+    references:
+      - bt-core-5-4
+
+  # ── Host-side (HCI) identifiers ───────────────────────────────────────────
+
+  - id: hci-vendor-fingerprint
+    name: HCI Controller Version and Manufacturer Name
+    field: HCI_Read_Local_Version_Information_response
+    allocation_authority: vendor-private
+    spec_reference: "bt-core-5-4 Vol 2 Part E §7.4.1"
+    stability: permanent
+    privacy_class: linkable
+    emission_controls:
+      - hci-access-control
+    leakage_in_frames:
+      - HCI Event Packet (Command Complete for HCI_Read_Local_Version_Information)
+      - LE Control PDU (LL_VERSION_IND opcode 0x0F, OTA equivalent)
+    known_linkability:
+      - target: lmp-version
+        method: HCI Manufacturer Name and LMP Subversion are the same values as in LMP_version_res; cross-confirms controller identity
+        reference: bt-core-5-4
+      - target: le-feature-set
+        method: Controller manufacturer + LL feature bitmask identifies chipset family with high precision
+        reference: garbelini2021braktooth
+    references:
+      - bt-core-5-4
+      - bt-assigned-numbers
+      - garbelini2021braktooth
+
+  - id: hci-vendor-specific-events
+    name: Vendor-Specific HCI Events
+    field: HCI_Vendor_Specific_Event
+    allocation_authority: vendor-private
+    spec_reference: "bt-core-5-4 Vol 2 Part E §5.4.4"
+    stability: permanent
+    privacy_class: weak
+    emission_controls:
+      - hci-access-control
+      - vendor-hci-command-restriction
+    leakage_in_frames:
+      - HCI Event Packet (Event Code 0xFF)
+    known_linkability:
+      - target: hci-vendor-fingerprint
+        method: Subevent code pattern identifies controller manufacturer; confirms identity established by HCI_Read_Local_Version_Information
+        reference: bt-core-5-4
+    references:
+      - bt-core-5-4
+      - seri2017blueborne
