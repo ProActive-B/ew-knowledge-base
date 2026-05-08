@@ -376,6 +376,7 @@ attacks:
     defenses:
       - enforce-ble-link-encryption
       - monitor-ll-control-anomalies
+      - segment-ble-medical-devices
     detection_signature: >
       Duplicate transmissions on the same connection event slot (legitimate
       Central PDU followed by counterfeit Central PDU) detectable by a
