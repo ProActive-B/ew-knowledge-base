@@ -76,6 +76,7 @@ Bibliography: [`references.bib`](references.bib).
 - 2026-05-07: §02 drafted by rf-bluetooth-specialist, 9 citations, 4 open TODOs.
 - 2026-05-07: §03 drafted by rf-bluetooth-specialist, 38 identifiers cataloged, 13 distinct citations, 2 open TODOs (BD_ADDR/Wi-Fi MAC cross-chipset offset citation; §02 CTEInfo errata verification).
 - 2026-05-07: §04 drafted by rf-bluetooth-specialist, 36 controls, 10 distinct citations, 8 open TODOs. 4 §03 control-id mismatches flagged (non-discoverable-mode redundancy; le-rpa-enable misnomer; hci-set-rpa-timeout shorthand; ll-privacy-mode LL prefix) — not corrected pending user review.
+- 2026-05-07: §05 drafted by rf-bluetooth-specialist, 15 attacks cataloged, 16 distinct citations (12 pre-seeded: bt-core-5-4, bt-assigned-numbers, bt-sig-market-2024, haartsen2000bluetooth, becker2019ble, antonioli2019knob, antonioli2020bias, garbelini2020sweyntooth, garbelini2021braktooth, seri2017blueborne, cayre2021injectable, heinrich2021openhaystack, heinrich2022airguard, rfc7844; 4 new: ryan2013ble, nguyen2020bleedingtooth, antonioli2023bluffs, cauquil2018btlejack), 5 open TODOs, 4 new BibTeX entries added.
 
 ## Maintainers
 

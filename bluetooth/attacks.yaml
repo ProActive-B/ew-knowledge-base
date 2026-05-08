@@ -1,8 +1,700 @@
 # Bluetooth attack catalog — schema: ../_schema/attacks.schema.json
 # Mirrors 05_attacks.md (narrative) and 07_vulnerabilities.md (CVE-anchored).
-# Empty until §05 is authored; the structured catalog is built in lockstep
-# with the narrative.
+# Authored in lockstep with 05_attacks.md by rf-bluetooth-specialist, 2026-05-07.
 
 protocol: bluetooth
 schema_version: "1.0"
-attacks: []
+attacks:
+
+  - id: knob
+    name: "KNOB — Key Negotiation of Bluetooth"
+    class: key-recovery
+    severity: high
+    first_disclosed:
+      date: "2019-08-14"
+      venue: "USENIX Security Symposium 2019"
+      researchers: ["Daniele Antonioli", "Nils Ole Tippenhauer", "Kasper B. Rasmussen"]
+      reference: antonioli2019knob
+    affected:
+      spec_revisions:
+        - "Bluetooth Core 1.0B"
+        - "Bluetooth Core 2.0"
+        - "Bluetooth Core 2.1"
+        - "Bluetooth Core 3.0"
+        - "Bluetooth Core 4.0"
+        - "Bluetooth Core 4.1"
+        - "Bluetooth Core 4.2"
+        - "Bluetooth Core 5.0"
+        - "Bluetooth Core 5.1"
+      fixed_in:
+        - "Bluetooth Core 5.1 (SIG errata 2019-08-14, minimum key size 7 octets)"
+      vendor_products:
+        - "All BR/EDR-capable chipsets prior to 2019-08 firmware patches"
+    preconditions:
+      - "Within BR/EDR radio range of both pairing peers during LMP key negotiation window"
+      - "Ability to inject LMP PDUs in both directions (requires capable BT sniffer/injector or SDR with real-time baseband)"
+      - "No prior pairing credential required"
+    impact:
+      confidentiality: total
+      integrity: none
+      availability: none
+      privacy: total
+    cves:
+      - "CVE-2019-9506"
+    defenses:
+      - enforce-min-key-entropy
+      - prefer-lesc-pairing
+    detection_signature: >
+      Monitor for BR/EDR LMP sessions where the negotiated key size is below
+      the vendor-enforced minimum (7+ octets post-patch). Duplicate LMP PDUs
+      on the same time slot indicate injection activity. Host-side detection
+      is unreliable as LMP operates below HCI. See operational rule
+      BT-PERSISTENT-NAMED-IN-SL1 for baseline rogue-device detection that
+      may correlate with an injector presence.
+    references:
+      - antonioli2019knob
+      - bt-core-5-4
+
+  - id: bias
+    name: "BIAS — Bluetooth Impersonation AttackS"
+    class: impersonation
+    severity: high
+    first_disclosed:
+      date: "2020-05-18"
+      venue: "IEEE Symposium on Security and Privacy 2020"
+      researchers: ["Daniele Antonioli", "Nils Ole Tippenhauer", "Kasper Rasmussen"]
+      reference: antonioli2020bias
+    affected:
+      spec_revisions:
+        - "Bluetooth Core 4.2"
+        - "Bluetooth Core 5.0"
+        - "Bluetooth Core 5.1"
+        - "Bluetooth Core 5.2"
+      fixed_in:
+        - "Bluetooth Core 5.2 (SIG errata BT-2020-00002, mandatory mutual authentication)"
+      vendor_products:
+        - "All BR/EDR Secure Connections implementations prior to 2020-05 patches"
+    preconditions:
+      - "Attacker knows the BD_ADDR of a target device (obtainable from prior passive inquiry scan)"
+      - "A bonded peer exists and will accept a connection from the impersonated BD_ADDR"
+      - "Attacker can transmit with the victim BD_ADDR"
+      - "Legacy bond exists between the two target devices"
+    impact:
+      confidentiality: partial
+      integrity: partial
+      availability: none
+      privacy: partial
+    cves:
+      - "CVE-2020-10135"
+    defenses:
+      - enforce-mutual-auth
+      - prefer-lesc-pairing
+    detection_signature: >
+      Two simultaneous signals advertising or paging with the same BD_ADDR
+      detectable with dual-receiver correlation. Post-attack: unexpected
+      disconnection events or authentication errors at the host. See operational
+      rule BT-PERSISTENT-NAMED-IN-SL1 for approved-device auditing to identify
+      devices whose BD_ADDRs should be protected from impersonation.
+    references:
+      - antonioli2020bias
+      - antonioli2019knob
+      - bt-core-5-4
+
+  - id: ble-legacy-tk-recovery
+    name: "BLE Legacy Temporary Key Brute-Force"
+    class: key-recovery
+    severity: medium
+    first_disclosed:
+      date: "2013-08-12"
+      venue: "USENIX Workshop on Offensive Technologies (WOOT) 2013"
+      researchers: ["Mike Ryan"]
+      reference: ryan2013ble
+    affected:
+      spec_revisions:
+        - "Bluetooth Core 4.0"
+        - "Bluetooth Core 4.1"
+      fixed_in:
+        - "Bluetooth Core 4.2 (LE Secure Connections introduces ECDH; not a spec fix — mitigation requires using LESC)"
+      vendor_products:
+        - "All BLE devices using LE Legacy pairing (Just Works or Passkey Entry) without LESC negotiation"
+    preconditions:
+      - "Passive capture of the full LE Legacy pairing exchange (Pairing_Request, Pairing_Response, Pairing_Confirm, Pairing_Random) on SMP channel"
+      - "Capture of subsequent encrypted link traffic"
+      - "Observation of CONNECT_IND to follow the data channel (channel map, hop increment, Access Address)"
+    impact:
+      confidentiality: total
+      integrity: none
+      availability: none
+      privacy: total
+    cves: []
+    defenses:
+      - prefer-lesc-pairing
+      - reject-legacy-pairing-fallback
+    detection_signature: >
+      A passive BLE monitor detecting SMP Pairing_Request with SC bit clear in
+      AuthReq flags active Legacy pairing. IO Capability of NoInputNoOutput on
+      either side indicates Just Works (TK=0, instant recovery). See operational
+      rule BT-MEDICAL-DEVICE — medical BLE devices commonly use Legacy pairing
+      with NoInputNoOutput IO capability and are the highest-risk population.
+    references:
+      - ryan2013ble
+      - bt-core-5-4
+
+  - id: blueborne
+    name: "BlueBorne — Multi-Platform Bluetooth Stack Remote Code Execution"
+    class: firmware-compromise
+    severity: critical
+    first_disclosed:
+      date: "2017-09-12"
+      venue: "Armis Labs Technical White Paper"
+      researchers: ["Ben Seri", "Gregory Vishnepolsky"]
+      reference: seri2017blueborne
+    affected:
+      spec_revisions:
+        - "Bluetooth Core 4.0"
+        - "Bluetooth Core 4.2"
+        - "Bluetooth Core 5.0"
+      fixed_in:
+        - "Not a Core specification defect — OS/stack patches required per-platform"
+      vendor_products:
+        - "Android (pre-2017-09 patch level)"
+        - "Linux BlueZ (pre-kernel 4.14 patches)"
+        - "Windows (pre-MS17-025)"
+        - "iOS (pre-iOS 10, patched before public disclosure)"
+    preconditions:
+      - "Target device has Bluetooth enabled (discoverable mode not required)"
+      - "Attacker has obtained the target BD_ADDR (from prior passive scan, device database, or OUI inference)"
+      - "No user interaction required on the target device"
+      - "BR/EDR radio range (typically 10 m for Class 2 consumer devices)"
+    impact:
+      confidentiality: total
+      integrity: total
+      availability: total
+      privacy: total
+    cves:
+      - "CVE-2017-0781"
+      - "CVE-2017-0782"
+      - "CVE-2017-0783"
+      - "CVE-2017-0785"
+      - "CVE-2017-1000250"
+      - "CVE-2017-1000251"
+      - "CVE-2017-8628"
+    defenses:
+      - apply-bt-security-patches
+      - enforce-bt-enable-on-demand
+      - hci-access-control
+    detection_signature: >
+      Anomalous L2CAP configuration responses or BNEP control PDUs from a peer
+      that has not completed normal SDP service discovery. Host-based IDS can
+      detect unexpected Bluetooth connection attempts from unknown BD_ADDRs
+      followed by anomalous kernel behavior. Non-discoverable mode does not
+      protect against BlueBorne. See BT-PERSISTENT-NAMED-IN-SL1 for
+      approved-device auditing; BlueBorne targets all Bluetooth-enabled devices,
+      not only discoverable ones.
+    references:
+      - seri2017blueborne
+      - bt-core-5-4
+
+  - id: bleedingtooth
+    name: "BleedingTooth — Linux BlueZ L2CAP / HCI Heap Overflow and Type Confusion"
+    class: firmware-compromise
+    severity: high
+    first_disclosed:
+      date: "2020-10-13"
+      venue: "Google Project Zero / Intel Security Advisory INTEL-SA-00435"
+      researchers: ["Andy Nguyen"]
+      reference: nguyen2020bleedingtooth
+    affected:
+      spec_revisions:
+        - "Not a Core specification defect"
+      fixed_in:
+        - "Linux kernel 5.9 (CVE-2020-12351, CVE-2020-12352); backported patches for 5.4 LTS"
+      vendor_products:
+        - "Linux hosts running BlueZ prior to kernel 5.9"
+        - "Linux hosts with Extended Advertising reception enabled (CVE-2020-24490)"
+    preconditions:
+      - "CVE-2020-12351/12352: BR/EDR radio range; target Linux host with Bluetooth enabled and BlueZ pre-5.9; attacker knows target BD_ADDR"
+      - "CVE-2020-24490: target Linux host with LE Extended Advertising reception enabled; attacker transmits malformed AUX_ADV_IND — no prior connection required"
+    impact:
+      confidentiality: total
+      integrity: total
+      availability: total
+      privacy: total
+    cves:
+      - "CVE-2020-12351"
+      - "CVE-2020-12352"
+      - "CVE-2020-24490"
+    defenses:
+      - apply-bt-security-patches
+      - enforce-bt-enable-on-demand
+    detection_signature: >
+      Anomalous A2MP-addressed L2CAP SDUs arriving before A2MP channel
+      establishment (CVE-2020-12351). For CVE-2020-24490: malformed extended
+      advertising PDUs with payload lengths exceeding the AUX_ADV_IND chain
+      maximum would be detectable by a receiver validating payload bounds.
+      Standard advertising-channel scanning does not catch CVE-2020-24490
+      without protocol-level payload validation. See BT-PERSISTENT-RANDOM-IN-SL1
+      for rogue LE emitter detection.
+    references:
+      - nguyen2020bleedingtooth
+      - bt-core-5-4
+
+  - id: braktooth
+    name: "BrakTooth — LMP Parsing Vulnerabilities Across 13 Bluetooth SoCs"
+    class: dos
+    severity: high
+    first_disclosed:
+      date: "2021-08-31"
+      venue: "ASSET Research Group, Singapore University of Technology and Design"
+      researchers: ["Matheus E. Garbelini", "Sudipta Chattopadhyay", "Chundong Wang"]
+      reference: garbelini2021braktooth
+    affected:
+      spec_revisions:
+        - "Not a Core specification defect — vendor LMP implementation bugs"
+      fixed_in:
+        - "Vendor-specific firmware updates (2021-08 through 2022-Q1)"
+      vendor_products:
+        - "Espressif ESP32"
+        - "Infineon (Cypress) CYW920819"
+        - "Qualcomm WCN3990/WCN3998"
+        - "Silicon Labs BGSPI13P22"
+        - "Texas Instruments CC2564C"
+        - "Intel AX200/AX201/9560/9260/8265/8260/3168/7265"
+        - "Zephyr BT-HOST open-source stack"
+    preconditions:
+      - "BR/EDR radio range"
+      - "Attacker completes basic page/connection setup to reach LMP state machine (no pairing required)"
+      - "LMP fuzzer or modified Bluetooth controller firmware capable of injecting non-standard LMP PDU sequences"
+      - "Attacker knows target BD_ADDR"
+    impact:
+      confidentiality: total
+      integrity: total
+      availability: total
+      privacy: none
+    cves:
+      - "CVE-2021-28139"
+      - "CVE-2021-28136"
+      - "CVE-2021-34144"
+    defenses:
+      - apply-bt-security-patches
+      - enforce-bt-enable-on-demand
+    detection_signature: >
+      Abnormal LMP PDU sequences — PDUs in unexpected states, overlength PDUs,
+      or PDUs with illegal opcode values — visible to a monitoring device with
+      LMP-level protocol analysis capability. Host-side: unexpected HCI
+      Disconnection Complete events (Event Code 0x05) from previously stable
+      BR/EDR connections with controller error reason codes. A Bluetooth device
+      that repeatedly disappears and reappears in passive scans may indicate
+      a crash/reboot loop from BrakTooth targeting. See BT-PERSISTENT-NAMED-IN-SL1.
+    references:
+      - garbelini2021braktooth
+      - bt-core-5-4
+
+  - id: sweyntooth
+    name: "SweynTooth — BLE Link Layer Parsing Vulnerabilities Across 11 SoCs"
+    class: dos
+    severity: high
+    first_disclosed:
+      date: "2020-02-28"
+      venue: "ASSET Research Group, Singapore University of Technology and Design"
+      researchers: ["Matheus E. Garbelini", "Chundong Wang", "Sudipta Chattopadhyay", "Sumei Sun", "Ernest Kurniawan"]
+      reference: garbelini2020sweyntooth
+    affected:
+      spec_revisions:
+        - "Not a Core specification defect — vendor BLE LL implementation bugs"
+      fixed_in:
+        - "Vendor-specific firmware updates (2020-02 through 2020-Q4)"
+      vendor_products:
+        - "Texas Instruments CC2640R2"
+        - "NXP KW41Z"
+        - "Dialog DA14580/585/586"
+        - "Microchip ATSAMB11"
+        - "STMicro BlueNRG-1/2"
+        - "Telink TLSR8258"
+        - "Cypress (Infineon) PSoC 4/6 BLE"
+        - "Silicon Labs EFR32 BG"
+    preconditions:
+      - "BLE radio range (standard LE 1M PHY; typically up to 100 m with directional antennas)"
+      - "No prior connection or pairing required for most variants"
+      - "Commodity BLE hardware (e.g., Nordic Semiconductor nRF52840) can generate required malformed PDUs"
+    impact:
+      confidentiality: partial
+      integrity: partial
+      availability: total
+      privacy: none
+    cves:
+      - "CVE-2019-17517"
+      - "CVE-2019-17519"
+      - "CVE-2019-17520"
+      - "CVE-2019-17522"
+    defenses:
+      - apply-bt-security-patches
+      - segment-ble-medical-devices
+    detection_signature: >
+      A passive BLE monitor can flag CONNECT_IND PDUs with out-of-spec LLData
+      values (WinSize=0, Interval outside spec range, ChM with no valid channels).
+      Requires protocol-level decoding beyond basic advertising-channel scanning.
+      A device that regularly drops BLE connectivity and re-advertises may
+      indicate SweynTooth targeting. See operational rule BT-MEDICAL-DEVICE —
+      medical BLE devices should be tracked in the asset register.
+    references:
+      - garbelini2020sweyntooth
+      - bt-core-5-4
+
+  - id: injectable
+    name: "InjectaBLE — Malicious Traffic Injection Into Established BLE Connections"
+    class: spoof
+    severity: high
+    first_disclosed:
+      date: "2021-06-21"
+      venue: "51st Annual IEEE/IFIP International Conference on Dependable Systems and Networks (DSN) 2021"
+      researchers: ["Romain Cayre", "Florent Galtier", "Guillaume Auriol", "Vincent Nicomette", "Mohamed Kaaniche", "Geraldine Marconato"]
+      reference: cayre2021injectable
+    affected:
+      spec_revisions:
+        - "Bluetooth Core 4.0"
+        - "Bluetooth Core 4.1"
+        - "Bluetooth Core 4.2"
+        - "Bluetooth Core 5.0"
+        - "Bluetooth Core 5.1"
+        - "Bluetooth Core 5.2"
+        - "Bluetooth Core 5.3"
+        - "Bluetooth Core 5.4"
+      fixed_in: []
+      vendor_products:
+        - "All BLE devices using Channel Selection Algorithm 1 (pre-Core 5.0 or CSA1 fallback)"
+    preconditions:
+      - "Passive observation of CONNECT_IND PDU capturing Access Address, CRCInit, channel map, hop increment, SCA, and timing parameters"
+      - "Low-latency tunable BLE transceiver capable of transmitting on computed next channel within connection interval"
+      - "Target connection must be ongoing at time of injection"
+    impact:
+      confidentiality: partial
+      integrity: total
+      availability: partial
+      privacy: partial
+    cves: []
+    defenses:
+      - enforce-ble-link-encryption
+      - monitor-ll-control-anomalies
+    detection_signature: >
+      Duplicate transmissions on the same connection event slot (legitimate
+      Central PDU followed by counterfeit Central PDU) detectable by a
+      protocol-level BLE analyzer locked onto the data channel hop sequence.
+      A passive monitor on advertising channels can flag CONNECT_IND events
+      involving known sensitive devices (identified via BT-MEDICAL-DEVICE
+      operational rule) as InjectaBLE-risk targets for enhanced monitoring.
+    references:
+      - cayre2021injectable
+      - bt-core-5-4
+
+  - id: rpa-cross-payload-correlation
+    name: "RPA Cross-Payload Correlation Tracking"
+    class: tracking
+    severity: medium
+    first_disclosed:
+      date: "2019-06-01"
+      venue: "Privacy Enhancing Technologies Symposium (PETs) 2019"
+      researchers: ["Johannes K. Becker", "David Li", "David Starobinski"]
+      reference: becker2019ble
+    affected:
+      spec_revisions:
+        - "Bluetooth Core 4.0"
+        - "Bluetooth Core 4.1"
+        - "Bluetooth Core 4.2"
+        - "Bluetooth Core 5.0"
+        - "Bluetooth Core 5.1"
+        - "Bluetooth Core 5.2"
+        - "Bluetooth Core 5.3"
+        - "Bluetooth Core 5.4"
+      fixed_in:
+        - "No spec fix — mitigation requires concurrent payload rotation (implementation-level)"
+      vendor_products:
+        - "Any BLE device using RPA rotation without concurrent advertising payload rotation"
+    preconditions:
+      - "Passive BLE scan on advertising channels 37/38/39"
+      - "Target device uses RPA rotation but does not rotate advertising payload content concurrently"
+      - "Device advertises stable AD structure elements (Local Name, Manufacturer Specific Data, Service UUIDs, TX Power)"
+    impact:
+      confidentiality: none
+      integrity: none
+      availability: none
+      privacy: total
+    cves: []
+    defenses:
+      - payload-rotation-concurrent-with-rpa
+      - name-omission-policy
+      - encrypted-advertising-data
+    detection_signature: >
+      A payload-correlation attack is invisible to the target device. Detection
+      on the defender side requires auditing advertising payload content across
+      a device's RPA rotations — comparing AD structure fingerprints before and
+      after each observed address change. See operational rule
+      BT-PERSISTENT-RANDOM-IN-SL1 — devices with random addresses that persist
+      in the observation area despite claimed RPA rotation warrant payload-stability
+      analysis to confirm rotation is effective.
+    references:
+      - becker2019ble
+      - bt-core-5-4
+
+  - id: findmy-anon-tracking
+    name: "Find-My Observer-Side De-anonymization"
+    class: tracking
+    severity: medium
+    first_disclosed:
+      date: "2021-06-01"
+      venue: "Privacy Enhancing Technologies Symposium (PETs) 2021"
+      researchers: ["Alexander Heinrich", "Milan Stute", "Tim Kornhuber", "Matthias Hollick"]
+      reference: heinrich2021openhaystack
+    affected:
+      spec_revisions:
+        - "Bluetooth Core 4.0 (LE advertising channel — protocol agnostic to the Find-My overlay)"
+      fixed_in:
+        - "No fix — architectural property of public-key-based crowd-sourced tracking"
+      vendor_products:
+        - "Apple AirTag (all generations)"
+        - "Apple Find-My compatible accessories"
+    preconditions:
+      - "Attacker possesses the owner's advertised public keys (from device-owner cooperation, legal process, or prior observation)"
+      - "Passive BLE scan capability to receive AirTag rotating advertising PDU"
+      - "OR: access to Apple Find-My query API with valid Apple ID credentials"
+    impact:
+      confidentiality: none
+      integrity: none
+      availability: none
+      privacy: total
+    cves: []
+    defenses:
+      - tscm-ble-scanning
+      - tracker-detection-policy
+    detection_signature: >
+      Passive BLE monitor detecting Apple Find-My advertising PDUs (Manufacturer
+      Specific Data, Company ID 0x004C, Find-My payload byte pattern) identifies
+      the presence of AirTags or compatible accessories. Tracking a specific
+      AirTag requires the key material. See operational rule BT-TRACKER-NAME —
+      anonymized Find-My tags lack a readable name but the Manufacturer Specific
+      Data pattern identifies the protocol class.
+    references:
+      - heinrich2021openhaystack
+      - bt-core-5-4
+
+  - id: airtag-stalking
+    name: "AirTag Non-Consensual Tracking"
+    class: tracking
+    severity: high
+    first_disclosed:
+      date: "2022-06-01"
+      venue: "ACM Conference on Security and Privacy in Wireless and Mobile Networks (WiSec) 2022"
+      researchers: ["Alexander Heinrich", "Niklas Bittner", "Matthias Hollick"]
+      reference: heinrich2022airguard
+    affected:
+      spec_revisions:
+        - "Bluetooth Core 4.0 (LE advertising — BLE physical layer is the transport)"
+      fixed_in:
+        - "DULT (Detecting Unwanted Location Trackers) Bluetooth SIG specification 2024 — partial mitigation via cross-platform detection"
+      vendor_products:
+        - "Apple AirTag (first generation, April 2021 release)"
+        - "Apple Find-My-compatible third-party trackers"
+    preconditions:
+      - "Attacker obtains physical access to target's vehicle, bag, luggage, or clothing to plant AirTag"
+      - "Target carries a smartphone without active AirTag detection, or ignores alerts"
+      - "Apple Find-My network active in target's area"
+    impact:
+      confidentiality: none
+      integrity: none
+      availability: none
+      privacy: total
+    cves: []
+    defenses:
+      - tscm-ble-scanning
+      - tracker-detection-policy
+      - dult-compliance
+    detection_signature: >
+      Sustained presence of the same Find-My advertising payload (Manufacturer
+      Specific Data, Apple Company ID 0x004C, Find-My format) across multiple
+      scan cycles in a protected facility or vehicle indicates a potentially
+      planted tracker. See operational rule BT-TRACKER-NAME for known tracker
+      advertising-name patterns. See BT-PERSISTENT-RANDOM-IN-SL1 for an RPA-
+      carrying device with unusual persistence.
+    references:
+      - heinrich2022airguard
+      - heinrich2021openhaystack
+      - bt-core-5-4
+
+  - id: bluffs
+    name: "BLUFFS — Bluetooth BR/EDR Session Forward and Future Secrecy Failure"
+    class: key-recovery
+    severity: high
+    first_disclosed:
+      date: "2023-11-26"
+      venue: "ACM SIGSAC Conference on Computer and Communications Security (CCS) 2023"
+      researchers: ["Daniele Antonioli"]
+      reference: antonioli2023bluffs
+    affected:
+      spec_revisions:
+        - "Bluetooth Core 4.2"
+        - "Bluetooth Core 5.0"
+        - "Bluetooth Core 5.1"
+        - "Bluetooth Core 5.2"
+        - "Bluetooth Core 5.3"
+        - "Bluetooth Core 5.4"
+      fixed_in:
+        - "SIG errata enforcing session RAND uniqueness (post-CCS 2023 coordinated disclosure)"
+      vendor_products:
+        - "All BR/EDR Secure Connections implementations prior to post-2023 patches"
+    preconditions:
+      - "Attacker positioned as man-in-the-middle on BR/EDR link or able to inject LMP PDUs"
+      - "Both victim devices use Secure Connections mode (Bluetooth Core 4.2+)"
+      - "No long-term link key knowledge required"
+    impact:
+      confidentiality: total
+      integrity: none
+      availability: none
+      privacy: none
+    cves:
+      - "CVE-2023-24023"
+    defenses:
+      - apply-bt-security-patches
+      - prefer-lesc-pairing
+      - enforce-min-key-entropy
+    detection_signature: >
+      Repeated or zero-value LMP_au_rand PDUs detectable by a BR/EDR protocol
+      analyzer with LMP decode capability. Host-side indicators: unexpected
+      disconnection or authentication errors if injection fails. Same detection
+      surface as KNOB — LMP-layer injection is not visible to standard Bluetooth
+      scanning or host-side stack logging.
+    references:
+      - antonioli2023bluffs
+      - antonioli2019knob
+      - antonioli2020bias
+      - bt-core-5-4
+
+  - id: btlejack
+    name: "BTLEJack — BLE Connection Sniffing, Jamming, and Hijacking"
+    class: eavesdrop
+    severity: medium
+    first_disclosed:
+      date: "2018-08-10"
+      venue: "DEF CON 26 / Hardwear.io 2018"
+      researchers: ["Damien Cauquil"]
+      reference: cauquil2018btlejack
+    affected:
+      spec_revisions:
+        - "Bluetooth Core 4.0"
+        - "Bluetooth Core 4.1"
+        - "Bluetooth Core 4.2"
+        - "Bluetooth Core 5.0"
+        - "Bluetooth Core 5.1"
+        - "Bluetooth Core 5.2"
+        - "Bluetooth Core 5.3"
+        - "Bluetooth Core 5.4"
+      fixed_in:
+        - "No spec fix — architectural; link-layer encryption (LTK) prevents payload recovery; CSA2 reduces hop predictability"
+      vendor_products:
+        - "All BLE devices with unencrypted connections using Channel Selection Algorithm 1"
+    preconditions:
+      - "Passive observation of CONNECT_IND or active connection-parameter recovery by repeated data-channel scanning"
+      - "Nordic Semiconductor nRF51 or nRF52 development board with BTLEJack firmware (approximately USD 20)"
+      - "For hijacking: ability to transmit after connection sniffing"
+    impact:
+      confidentiality: total
+      integrity: partial
+      availability: partial
+      privacy: partial
+    cves: []
+    defenses:
+      - enforce-ble-link-encryption
+      - monitor-ll-control-anomalies
+    detection_signature: >
+      BTLEJack sniffing mode is entirely passive and undetectable by target
+      devices. Jamming causes connection timeouts visible as supervision timeout
+      events at the host level. Hijacking may cause sequence-number mismatches
+      at the legitimate Central. BTLEJack operates on data channels — not
+      advertising channels — and will not be detected by advertising-channel
+      scanning. See BT-PERSISTENT-RANDOM-IN-SL1 for rogue LE emitter detection.
+    references:
+      - cauquil2018btlejack
+      - cayre2021injectable
+      - bt-core-5-4
+
+  - id: e0-cipher-deprecated
+    name: "E0 Stream Cipher — Deprecated BR/EDR Encryption"
+    class: key-recovery
+    severity: low
+    first_disclosed:
+      date: "2001-01-01"
+      venue: "Historical — academic cryptanalysis publications (Fluhrer/Lucks 2001, Lu et al. 2004)"
+      researchers: ["Historical — multiple academic authors"]
+      reference: bt-core-5-4
+    affected:
+      spec_revisions:
+        - "Bluetooth Core 1.0B"
+        - "Bluetooth Core 1.1"
+        - "Bluetooth Core 1.2"
+        - "Bluetooth Core 2.0"
+        - "Bluetooth Core 2.1"
+        - "Bluetooth Core 3.0"
+        - "Bluetooth Core 4.0"
+        - "Bluetooth Core 4.1"
+        - "Bluetooth Core 4.2"
+      fixed_in:
+        - "Bluetooth Core 5.0 (E0 forbidden in Secure Connections mode; AES-CCM used instead)"
+    preconditions:
+      - "Capture of sufficient ciphertext from target BR/EDR connection (requires following hop sequence)"
+      - "Target devices using legacy E0 encryption (pre-Core-5.0 or downgrade to legacy)"
+      - "Key entropy reduced by KNOB for practical attack"
+    impact:
+      confidentiality: partial
+      integrity: none
+      availability: none
+      privacy: partial
+    cves: []
+    defenses:
+      - enforce-secure-connections-mode
+      - enforce-min-key-entropy
+    detection_signature: >
+      Devices advertising BR/EDR Secure Connections support in EIR flags but
+      negotiating down to Legacy encryption may indicate downgrade. Host-level
+      logging of negotiated encryption type can identify Legacy E0 usage.
+      See BT-PERSISTENT-NAMED-IN-SL1 for persistent BR/EDR emitter baseline
+      monitoring.
+    references:
+      - bt-core-5-4
+
+  - id: bluesnarf-bluejack-historical
+    name: "BlueSnarf / BlueJack — OBEX Unauthenticated Access (Historical)"
+    class: eavesdrop
+    severity: low
+    first_disclosed:
+      date: "2003-11-01"
+      venue: "Al Digital security advisory; informal community disclosure"
+      researchers: ["Martin Herfurt", "Adam Laurie"]
+      reference: bt-core-5-4
+    affected:
+      spec_revisions:
+        - "Bluetooth Core 1.0B"
+        - "Bluetooth Core 1.1"
+        - "Bluetooth Core 1.2"
+      fixed_in:
+        - "Bluetooth Core 1.2 (authentication enforcement in OBEX profiles; vendor firmware patches 2004-2005)"
+      vendor_products:
+        - "Nokia 6310/7650/8910 (specific firmware revisions)"
+        - "Sony Ericsson T610"
+        - "Ericsson T68i"
+    preconditions:
+      - "Target device in general discoverable mode"
+      - "Target device running OBEX Object Push or FTP service without authentication (vulnerable firmware only)"
+      - "Attacker within BR/EDR radio range"
+    impact:
+      confidentiality: partial
+      integrity: none
+      availability: none
+      privacy: partial
+    cves: []
+    defenses:
+      - restrict-obex-unauthenticated-access
+    detection_signature: >
+      Not practically relevant to monitor in modern environments. Historical
+      signal: anomalous OBEX FTP connection to a device without prior
+      authenticated pairing. Included for historical catalog completeness only.
+    references:
+      - bt-core-5-4

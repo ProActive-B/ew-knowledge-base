@@ -141,6 +141,59 @@
   doi       = {10.1145/3507657.3528546}
 }
 
+% ----- Additional attack primaries -------------------------------------------
+
+@inproceedings{ryan2013ble,
+  author    = {Ryan, Mike},
+  title     = {Bluetooth: With Low Energy Comes Low Security},
+  booktitle = {Proceedings of the 7th USENIX Workshop on Offensive Technologies
+               (WOOT '13)},
+  year      = {2013},
+  url       = {https://www.usenix.org/conference/woot13/workshop-program/presentation/ryan},
+  note      = {Demonstrates offline brute-force recovery of the LE Legacy
+               Temporary Key from passive capture of the pairing exchange;
+               released together with the crackle tool.}
+}
+
+@misc{nguyen2020bleedingtooth,
+  author       = {Nguyen, Andy},
+  title        = {{BleedingTooth}: {Linux} {Bluetooth} Zero-Day Remote Code Execution},
+  howpublished = {Google Project Zero Bug Tracker / Intel Security Advisory
+                  INTEL-SA-00435},
+  year         = {2020},
+  url          = {https://github.com/google/security-research/security/advisories/GHSA-h637-c88j-47wq},
+  note         = {Covers CVE-2020-12351 (A2MP type confusion), CVE-2020-12352
+                  (info leak via stack initialisation), CVE-2020-24490 (HCI
+                  Extended Advertising event heap overflow) in BlueZ / Linux
+                  Bluetooth subsystem.}
+}
+
+@inproceedings{antonioli2023bluffs,
+  author    = {Antonioli, Daniele},
+  title     = {{BLUFFS}: {Bluetooth} Forward and Future Secrecy Attacks and
+               Defenses},
+  booktitle = {Proceedings of the 2023 ACM SIGSAC Conference on Computer and
+               Communications Security (CCS '23)},
+  year      = {2023},
+  doi       = {10.1145/3576915.3623066},
+  note      = {Identifies six attacks (three novel) exploiting weak session-key
+               derivation in BR/EDR Secure Connections to break forward and
+               future secrecy; CVE-2023-24023. BLUFFS completes the
+               KNOB--BIAS--BLUFFS trilogy.}
+}
+
+@misc{cauquil2018btlejack,
+  author       = {Cauquil, Damien},
+  title        = {{BTLEJuice} / {BTLEJack}: Bluetooth Low Energy Swiss-Army Knife},
+  howpublished = {DEF CON 26 / Hardwear.io 2018; project repository},
+  year         = {2018},
+  url          = {https://github.com/virtualabs/btlejack},
+  note         = {Demonstrates passive BLE connection sniffing, hop-sequence
+                  prediction for connection following, active jamming and
+                  hijacking of established BLE connections using low-cost
+                  Nordic Semiconductor nRF51/nRF52 hardware.}
+}
+
 % ----- IETF privacy reference (for cross-protocol identifier discussion) -----
 
 @misc{rfc7844,
