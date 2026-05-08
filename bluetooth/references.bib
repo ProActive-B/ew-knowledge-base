@@ -1,0 +1,154 @@
+% References for the Bluetooth monograph.
+% Every [ref:tag] in any .md or .yaml under bluetooth/ must resolve here.
+
+% ----- Specifications --------------------------------------------------------
+
+@misc{bt-core-5-4,
+  author       = {{Bluetooth SIG}},
+  title        = {Bluetooth Core Specification},
+  howpublished = {Bluetooth Core Specification, Revision 5.4},
+  year         = {2023},
+  url          = {https://www.bluetooth.com/specifications/specs/core-specification-5-4/},
+  note         = {Revision 5.4, published 2023-01-31. The specification is
+                  freely downloadable after registration; the monograph cites
+                  by Volume / Part / Section.}
+}
+
+@misc{bt-assigned-numbers,
+  author       = {{Bluetooth SIG}},
+  title        = {Bluetooth Assigned Numbers},
+  howpublished = {Bluetooth Assigned Numbers},
+  year         = {2024},
+  url          = {https://www.bluetooth.com/specifications/assigned-numbers/},
+  note         = {Living document — companies, services, manufacturer-data
+                  identifiers, GAP appearance values.}
+}
+
+% ----- Historical / context ---------------------------------------------------
+
+@article{haartsen2000bluetooth,
+  author  = {Haartsen, Jaap C.},
+  title   = {The {Bluetooth} radio system},
+  journal = {IEEE Personal Communications},
+  volume  = {7},
+  number  = {1},
+  pages   = {28--36},
+  year    = {2000},
+  doi     = {10.1109/98.824570}
+}
+
+% ----- Market data ------------------------------------------------------------
+
+@misc{bt-sig-market-2024,
+  author       = {{Bluetooth SIG}},
+  title        = {2024 {Bluetooth} Market Update},
+  howpublished = {Bluetooth Market Update, Annual Report},
+  year         = {2024},
+  url          = {https://www.bluetooth.com/2024-market-update/},
+  note         = {Annual industry forecast for Bluetooth-enabled device
+                  shipments; cite for deployment-surface claims.}
+}
+
+% ----- Privacy research -------------------------------------------------------
+
+@inproceedings{becker2019ble,
+  author    = {Becker, Johannes K and Li, David and Starobinski, David},
+  title     = {Tracking Anonymized {Bluetooth} Devices},
+  booktitle = {Proceedings on Privacy Enhancing Technologies (PETs)},
+  volume    = {2019},
+  number    = {3},
+  pages     = {50--65},
+  year      = {2019},
+  doi       = {10.2478/popets-2019-0036}
+}
+
+% ----- Foundational attacks ---------------------------------------------------
+
+@inproceedings{antonioli2019knob,
+  author    = {Antonioli, Daniele and Tippenhauer, Nils Ole and Rasmussen, Kasper B},
+  title     = {The {KNOB} is Broken: Exploiting Low Entropy in the Encryption
+               Key Negotiation of {Bluetooth} {BR/EDR}},
+  booktitle = {Proceedings of the 28th USENIX Security Symposium},
+  year      = {2019},
+  url       = {https://www.usenix.org/conference/usenixsecurity19/presentation/antonioli}
+}
+
+@inproceedings{antonioli2020bias,
+  author    = {Antonioli, Daniele and Tippenhauer, Nils Ole and Rasmussen, Kasper},
+  title     = {{BIAS}: {Bluetooth} Impersonation {AttackS}},
+  booktitle = {2020 IEEE Symposium on Security and Privacy (S\&P)},
+  pages     = {549--562},
+  year      = {2020},
+  doi       = {10.1109/SP40000.2020.00093}
+}
+
+@inproceedings{garbelini2020sweyntooth,
+  author    = {Garbelini, Matheus E and Wang, Chundong and Chattopadhyay, Sudipta and Sun, Sumei and Kurniawan, Ernest},
+  title     = {{SweynTooth}: Unleashing Mayhem over {Bluetooth} Low Energy},
+  booktitle = {Proceedings of the 2020 USENIX Annual Technical Conference},
+  year      = {2020},
+  url       = {https://www.usenix.org/conference/atc20/presentation/garbelini}
+}
+
+@misc{garbelini2021braktooth,
+  author       = {Garbelini, Matheus E and Chattopadhyay, Sudipta and Wang, Chundong},
+  title        = {{BrakTooth}: Causing Havoc on {Bluetooth} Link Manager},
+  howpublished = {ASSET Research Group, SUTD},
+  year         = {2021},
+  url          = {https://asset-group.github.io/disclosures/braktooth/}
+}
+
+@misc{seri2017blueborne,
+  author       = {Seri, Ben and Vishnepolsky, Gregory},
+  title        = {{BlueBorne}: The Dangers of {Bluetooth} Implementations},
+  howpublished = {Armis Labs Technical White Paper},
+  year         = {2017},
+  url          = {https://www.armis.com/research/blueborne/}
+}
+
+@inproceedings{cayre2021injectable,
+  author    = {Cayre, Romain and Galtier, Florent and Auriol, Guillaume and Nicomette, Vincent and Kaaniche, Mohamed and Marconato, Geraldine},
+  title     = {{InjectaBLE}: Injecting Malicious Traffic into Established
+               {Bluetooth} Low Energy Connections},
+  booktitle = {2021 51st Annual IEEE/IFIP International Conference on
+               Dependable Systems and Networks (DSN)},
+  pages     = {388--399},
+  year      = {2021},
+  doi       = {10.1109/DSN48987.2021.00050}
+}
+
+% ----- Find-My ecosystem ------------------------------------------------------
+
+@inproceedings{heinrich2021openhaystack,
+  author    = {Heinrich, Alexander and Stute, Milan and Kornhuber, Tim and Hollick, Matthias},
+  title     = {Who Can Find My Devices? {Security} and Privacy of {Apple}'s
+               Crowd-Sourced {Bluetooth} Location Tracking System},
+  booktitle = {Proceedings on Privacy Enhancing Technologies (PETs)},
+  volume    = {2021},
+  number    = {3},
+  pages     = {227--245},
+  year      = {2021},
+  doi       = {10.2478/popets-2021-0045}
+}
+
+@inproceedings{heinrich2022airguard,
+  author    = {Heinrich, Alexander and Bittner, Niklas and Hollick, Matthias},
+  title     = {{AirGuard} -- Protecting {Android} Users from Stalking Attacks
+               by {Apple} {AirTags}},
+  booktitle = {Proceedings of the 15th ACM Conference on Security and Privacy
+               in Wireless and Mobile Networks (WiSec)},
+  year      = {2022},
+  doi       = {10.1145/3507657.3528546}
+}
+
+% ----- IETF privacy reference (for cross-protocol identifier discussion) -----
+
+@misc{rfc7844,
+  author       = {Huitema, C. and Mrugalski, T. and Krishnan, S.},
+  title        = {Anonymity Profiles for {DHCP} Clients},
+  howpublished = {RFC 7844},
+  year         = {2016},
+  url          = {https://www.rfc-editor.org/rfc/rfc7844},
+  note         = {IETF; cited for cross-layer privacy framing — not
+                  Bluetooth-specific but referenced in §03 / §04.}
+}

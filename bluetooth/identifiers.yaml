@@ -1,0 +1,6 @@
+# Bluetooth identifier catalog — schema: ../_schema/identifiers.schema.json
+# Mirrors 03_identifiers.md. Populated continuously as §03 is authored.
+
+protocol: bluetooth
+schema_version: "1.0"
+identifiers: []

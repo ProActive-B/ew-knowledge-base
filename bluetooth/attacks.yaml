@@ -1,0 +1,8 @@
+# Bluetooth attack catalog — schema: ../_schema/attacks.schema.json
+# Mirrors 05_attacks.md (narrative) and 07_vulnerabilities.md (CVE-anchored).
+# Empty until §05 is authored; the structured catalog is built in lockstep
+# with the narrative.
+
+protocol: bluetooth
+schema_version: "1.0"
+attacks: []

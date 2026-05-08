@@ -1,0 +1,82 @@
+# Bluetooth — EW Knowledge Base monograph
+
+| | |
+|---|---|
+| Version | v0.1.0 (drafting) |
+| Last updated | 2026-05-07 |
+| Authoring specialist | rf-bluetooth-specialist |
+| Peer reviewer | rf-protocol-vuln-specialist |
+| Format / citation enforcer | ew-monograph-author |
+| Status | drafting |
+
+## Executive summary
+
+This monograph documents Bluetooth — both classic Bluetooth (BR/EDR) and
+Bluetooth Low Energy (LE), as standardized in Bluetooth Core
+Specification 5.4 — from an electromagnetic-warfare and privacy
+perspective. It catalogs every uniquely-identifying field a passive or
+semi-passive observer can extract from a Bluetooth-emitting device,
+enumerates published attacks against the protocol stack and
+implementations, and recommends mitigations across vendor, integrator,
+operator, end-user, and regulator roles.
+
+## Table of contents
+
+1. [Overview](01_overview.md) — what Bluetooth is, the layered stack, deployment surface
+2. [Frames](02_frames.md) — every PDU type with byte layouts (BR/EDR + LE)
+3. [Identifiers](03_identifiers.md) — every uniquely-identifying field
+4. [Emission controls](04_emission_controls.md) — operator-side knobs
+5. [Attacks](05_attacks.md) — KNOB, BIAS, BleedingTooth, BlueBorne, BRAKTOOTH, SweynTooth, InjectaBLE, RPA tracking, etc.
+6. [Defenses](06_defenses.md) — protocol-, implementation-, and operator-level
+7. [Vulnerabilities](07_vulnerabilities.md) — CVE history, failure-mode taxonomy
+8. [Mitigations](08_mitigations.md) — role-tagged recommendations
+9. [Open questions](09_open_questions.md) — Bluetooth SIG / IETF / regulatory asks
+
+Structured mirrors:
+- [`attacks.yaml`](attacks.yaml)
+- [`identifiers.yaml`](identifiers.yaml)
+
+Bibliography: [`references.bib`](references.bib).
+
+## Scope and out-of-scope
+
+**In scope.**
+
+- Classic Bluetooth (BR/EDR), all profiles defined in Core 5.4.
+- Bluetooth Low Energy (LE), including Extended Advertising, LE Audio
+  (Auracast / BIS / CIS), Direction Finding (AoA / AoD), Periodic
+  Advertising with Responses, Encrypted Advertising Data, and Channel
+  Sounding to the extent introduced through Core 5.4.
+- HCI (Host Controller Interface) where it affects what gets emitted
+  over the air.
+- Pairing, bonding, and key-management subsystems (LE Legacy, LE Secure
+  Connections, BR/EDR Secure Connections).
+- Bluetooth Mesh (Mesh Profile 1.1) at a summary level — referenced
+  where relevant but not exhaustively profiled. A separate monograph
+  may be warranted.
+
+**Out of scope.**
+
+- Apple Find-My, Samsung SmartThings Find, Google Find My Device, and
+  Tile / Chipolo-specific commercial tracking ecosystems beyond their
+  use of standard Bluetooth advertising. These are referenced where
+  relevant but each warrants its own ecosystem-level monograph.
+- Proprietary vendor profiles not published in Core (e.g., DJI's
+  vendor-specific advertising payloads — covered in the drone-rid
+  monograph).
+- Bluetooth-over-cellular / Bluetooth-over-IP bridging.
+
+## Status notes
+
+- 2026-05-07: scaffold created; references.bib seeded; §01 authoring
+  dispatched to rf-bluetooth-specialist.
+- 2026-05-07: §01 drafted by rf-bluetooth-specialist, 6 distinct citations
+  (bt-core-5-4, bt-assigned-numbers, bt-sig-market-2024, haartsen2000bluetooth,
+  becker2019ble, antonioli2019knob), 2815 words, 0 open TODOs.
+
+## Maintainers
+
+- Lead author: `rf-bluetooth-specialist`
+- Peer reviewer: `rf-protocol-vuln-specialist`
+- Format / citation enforcer: `ew-monograph-author`
+- Pre-mirror sentinel: `ew-mirror-vetter`
