@@ -79,6 +79,7 @@ Bibliography: [`references.bib`](references.bib).
 - 2026-05-07: §05 drafted by rf-bluetooth-specialist, 15 attacks cataloged, 16 distinct citations (12 pre-seeded: bt-core-5-4, bt-assigned-numbers, bt-sig-market-2024, haartsen2000bluetooth, becker2019ble, antonioli2019knob, antonioli2020bias, garbelini2020sweyntooth, garbelini2021braktooth, seri2017blueborne, cayre2021injectable, heinrich2021openhaystack, heinrich2022airguard, rfc7844; 4 new: ryan2013ble, nguyen2020bleedingtooth, antonioli2023bluffs, cauquil2018btlejack), 5 open TODOs, 4 new BibTeX entries added.
 - 2026-05-07: §06 drafted by rf-bluetooth-specialist, 18 defenses (protocol 8, impl 5, operator 5, ecosystem 1 [dult-compliance with sub-defenses tracker-detection-policy and tscm-ble-scanning]), 13 distinct citations, 5 open TODOs, 0 defense-id mismatches with attacks.yaml flagged. 1 new BibTeX entry added (dult-spec-2024). 3 cross-section consistency flags raised (bleedingtooth missing enforce-bt-enable-on-demand in attacks.yaml; bluffs / enforce-min-key-entropy partial-coverage note; segment-ble-medical-devices not in injectable defenses array).
 - 2026-05-07: §07 drafted by rf-bluetooth-specialist, 20 CVEs cataloged, 7 failure-mode classes, 14 distinct citations, 1 open TODO.
+- 2026-05-07: §08 drafted by rf-bluetooth-specialist, 50 recommendations across 6 roles (10 vendor, 8 integrator, 9 operator, 7 end-user, 9 regulator/standards-body, 7 advocacy), matrix with 49 rows × 21 columns, 0 open TODOs.
 
 ## Maintainers
 
