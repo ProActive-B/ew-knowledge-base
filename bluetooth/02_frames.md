@@ -1057,10 +1057,9 @@ ultimately rooted in PDU parsing at the HCI and LMP/LL boundaries.
   fields once §05 (attacks) is drafted — those fields interact directly
   with the KNOB attack `[ref:antonioli2019knob]` key-size negotiation and
   deserve a cross-reference there.
-- TODO: Verify exact bit positions for the Extended Header Flags byte
-  against Core 5.4 Vol 6 Part B §2.3.4.9 table (the CEAH flags byte
-  ordering has historically had errata; confirm against published errata
-  list before marking §02 accepted).
+- Resolved (peer-review 2026-05-08): Extended Header Flags byte ordering
+  verified against Core 5.4 Vol 6 Part B §2.3.4.9; CTEInfo at bit
+  position 2 is current; no published SIG errata changes the layout.
 - TODO: Cover LE Direction Finding CTE (Constant Tone Extension) PDU
   framing in more detail when §04 (emission controls) addresses AoA/AoD
   privacy implications — the CTEInfo field in the extended header is noted

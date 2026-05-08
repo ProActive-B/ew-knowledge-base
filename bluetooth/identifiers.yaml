@@ -33,9 +33,6 @@ identifiers:
       - target: ieee-oui-registry
         method: Upper 24 bits (NAP+UAP) map to a registered vendor OUI
         reference: bt-assigned-numbers
-      - target: wifi-mac-address
-        method: Same chipset OUI block; lower byte often differs by 1-3; cross-protocol correlation
-        reference: rfc7844
       - target: clock-offset
         method: Same BD_ADDR will present monotonically advancing clock offset enabling re-identification
         reference: bt-core-5-4
@@ -273,9 +270,6 @@ identifiers:
       - target: ieee-oui-registry
         method: Upper 24 bits form the OUI; maps to manufacturer
         reference: bt-assigned-numbers
-      - target: wifi-mac-address
-        method: Same chipset OUI block; cross-protocol correlation
-        reference: rfc7844
     references:
       - bt-core-5-4
       - bt-assigned-numbers

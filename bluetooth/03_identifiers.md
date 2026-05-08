@@ -87,13 +87,13 @@ resets, or firmware updates `[ref:bt-core-5-4]`.
   LAP. An observer who has recovered the BD_ADDR can predict the full hop
   sequence and follow the piconet across frequency hops `[ref:bt-core-5-4]`.
 - A paired Wi-Fi MAC address on the same chipset: many dual-radio chipsets
-  assign BD_ADDR and Wi-Fi MAC from the same OUI block, with the last byte
-  differing by a small fixed offset. This cross-protocol linkage is an
-  observed implementation characteristic. <TODO: locate a peer-reviewed or
-  CVE-anchored primary source quantifying the BD_ADDR / Wi-Fi MAC address
-  offset distribution for specific chipsets — currently asserted as a widely
-  observed implementation characteristic but not yet backed by a citable
-  primary source in references.bib.>
+  appear to assign BD_ADDR and Wi-Fi MAC from the same OUI block with the
+  last byte differing by a small fixed offset. This cross-protocol linkage
+  is widely reported but lacks a peer-reviewed primary source quantifying
+  the offset distribution across chipset families. The claim is scoped as
+  an open research question in §09 OQ-09 ("Cross-protocol identifier
+  rotation discipline lacks a coordination forum"); §03 does not assert
+  the linkage as established fact.
 
 **Privacy class.** Strong. BD_ADDR is a permanent, globally unique identifier
 that functions identically to a serial number. Any observer who captures a
@@ -1426,26 +1426,28 @@ multi-radio chipsets rather than a Bluetooth-specific protocol behavior.
 
 ### BD_ADDR and Wi-Fi MAC on the same chipset
 
-Many dual-radio consumer chipsets (Wi-Fi + Bluetooth, or Wi-Fi + BLE) assign
-addresses from the same IEEE OUI block with the lower address bytes differing
-by a fixed, small offset — commonly 1, 2, or 3. An observer who recovers the
-Bluetooth BD_ADDR of a device and independently observes its Wi-Fi MAC address
-(from 802.11 beacon or probe frame) can confirm the two addresses belong to
-the same physical device by testing small offsets within the same OUI.
+Many dual-radio consumer chipsets (Wi-Fi + Bluetooth, or Wi-Fi + BLE) appear
+to assign addresses from the same IEEE OUI block with the lower address
+bytes differing by a fixed, small offset — commonly 1, 2, or 3. An observer
+who recovers the Bluetooth BD_ADDR of a device and independently observes
+its Wi-Fi MAC address (from an 802.11 beacon or probe frame) can in principle
+confirm the two addresses belong to the same physical device by testing
+small offsets within the same OUI.
 
-This is an observed implementation characteristic of chipsets from major
-silicon vendors. A specific peer-reviewed primary source quantifying the
+This is a widely reported implementation characteristic of chipsets from
+major silicon vendors. A peer-reviewed primary source quantifying the
 offset distribution across chipset families is not currently in this
-monograph's BibTeX file. <TODO: source a peer-reviewed or CVE-anchored primary
-citation that documents the BD_ADDR / Wi-Fi MAC address offset relationship for
-specific chipsets — currently asserted as a widely observed implementation
-characteristic but not yet backed by a citable primary source in
-references.bib.>
+monograph's BibTeX file. The claim is therefore scoped as an open research
+question — see §09 OQ-09 — rather than asserted as established fact in
+this section. A field-measurement study would close the gap and is the
+research path most likely to advance regulatory framing of cross-protocol
+identifier-rotation discipline.
 
-The cross-protocol nature of this linkage is the concern framed by
-`[ref:rfc7844]`, which addresses the analogous problem for DHCP (Wi-Fi + DHCP
-MAC linkage) as a model for how cross-protocol identifier correlation defeats
-per-protocol privacy measures.
+The cross-protocol nature of this kind of linkage is the analogous concern
+addressed by `[ref:rfc7844]` for DHCP (Wi-Fi + DHCP MAC linkage); the
+RFC 7844 framing models how cross-protocol identifier correlation defeats
+per-protocol privacy measures, even though that RFC does not directly
+address the Bluetooth case.
 
 ### BD_ADDR LAP and inquiry-derived discoverability fingerprint
 

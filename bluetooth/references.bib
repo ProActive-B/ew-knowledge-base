@@ -93,17 +93,38 @@
 @misc{garbelini2021braktooth,
   author       = {Garbelini, Matheus E and Chattopadhyay, Sudipta and Wang, Chundong},
   title        = {{BrakTooth}: Causing Havoc on {Bluetooth} Link Manager},
-  howpublished = {ASSET Research Group, SUTD},
+  howpublished = {ASSET Research Group, SUTD; coordinated disclosure
+                  with affected silicon vendors and CERT/CC},
   year         = {2021},
-  url          = {https://asset-group.github.io/disclosures/braktooth/}
+  url          = {https://asset-group.github.io/disclosures/braktooth/},
+  note         = {Coordinated-disclosure technical writeup covering 16+ CVEs
+                  across 13 commercial Bluetooth SoCs at the LMP / Link
+                  Manager parser layer. Associated CVEs include CVE-2021-28139
+                  (Espressif ESP32 LMP overwrite), CVE-2021-28136 (Espressif
+                  ESP32 LMP crash), CVE-2021-34144 (Intel AX200 truncated
+                  LMP_name_req crash), and approximately 13 additional CVEs
+                  across Texas Instruments, Cypress / Infineon, Qualcomm,
+                  Silicon Labs, Bluetrum, Harman, and others. The ASSET
+                  Research Group writeup is the canonical primary source;
+                  per-vendor advisories were issued downstream.}
 }
 
 @misc{seri2017blueborne,
   author       = {Seri, Ben and Vishnepolsky, Gregory},
   title        = {{BlueBorne}: The Dangers of {Bluetooth} Implementations},
-  howpublished = {Armis Labs Technical White Paper},
+  howpublished = {Armis Labs Technical White Paper; coordinated disclosure
+                  with Apple, Google, Microsoft, and the Linux kernel
+                  community 2017-09-12},
   year         = {2017},
-  url          = {https://www.armis.com/research/blueborne/}
+  url          = {https://www.armis.com/research/blueborne/},
+  note         = {Original disclosure of the BlueBorne attack family. Despite
+                  the vendor-whitepaper format, this is the canonical
+                  primary-source technical disclosure; the affected vendors'
+                  patches and the eight associated CVE records derive directly
+                  from this writeup. Associated CVEs: CVE-2017-0781 / 0782 /
+                  0783 / 0785 (Android), CVE-2017-1000250 / 1000251 (Linux
+                  BlueZ), CVE-2017-8628 (Windows MS17-025),
+                  CVE-2017-14315 (iOS, patched silently pre-iOS 10 release).}
 }
 
 @inproceedings{cayre2021injectable,
@@ -184,7 +205,7 @@
 
 @misc{cauquil2018btlejack,
   author       = {Cauquil, Damien},
-  title        = {{BTLEJuice} / {BTLEJack}: Bluetooth Low Energy Swiss-Army Knife},
+  title        = {{BTLEJack}: Hijacking {Bluetooth} Low Energy connections},
   howpublished = {DEF CON 26 / Hardwear.io 2018; project repository},
   year         = {2018},
   url          = {https://github.com/virtualabs/btlejack},

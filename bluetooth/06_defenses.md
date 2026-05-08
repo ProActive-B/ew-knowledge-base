@@ -100,10 +100,13 @@ session key known to the attacker `[ref:bt-core-5-4]` Vol 3 Part H §2.3.5.5.
   `[ref:bt-core-5-4]` Vol 3 Part H §2.3.5.1.
 - Implementations with a weak P-256 random number generator (reusing
   private keys or generating low-entropy private keys) defeat ECDH
-  security regardless of the protocol.
-  <TODO: cite a peer-reviewed measurement study confirming LESC weak-RNG
-  in shipping firmware — assert as a known implementation risk class but
-  no primary source yet identified in this monograph's references.bib.>
+  security regardless of the protocol. This is a structural risk for
+  LESC across the ecosystem; no peer-reviewed measurement study quantifying
+  shipping-firmware RNG quality across BLE chipsets is currently in this
+  monograph's references.bib. The measurement gap is an open research
+  question — see §09 OQ-08 (field measurement of patch-deployment rates
+  is also a research gap, of which RNG quality is one analytical
+  axis).
 
 **Adoption rate.** Modern iOS (since iOS 9, 2015) and Android (since 6.0,
 2015) enable LESC where both sides support it. IoT and medical devices
@@ -1005,31 +1008,18 @@ No ID mismatches detected. No edits to `attacks.yaml` required.
    this document needs to be added to `references.bib` when the specific
    FDA guidance document is confirmed.
 
-**Cross-section consistency flags (for prior-section review — not edited):**
+**Cross-section consistency notes (2026-05-08 peer-review pass — resolved):**
 
-- §05 `bleedingtooth` YAML entry lists `hci-access-control` in its defenses
-  but does NOT list `enforce-bt-enable-on-demand`. The narrative in §05 does
-  note that "radio off prevents exploitation" for CVE-2020-24490 (Extended
-  Advertising triggering without prior connection). §06 lists
-  `enforce-bt-enable-on-demand` as addressing `bleedingtooth`. This is not
-  an error in §06 — the defense relationship is correct — but the
-  `attacks.yaml` entry for `bleedingtooth` omits `enforce-bt-enable-on-demand`
-  from its defenses array. Flag for the user to decide whether to add it
-  to `attacks.yaml`.
+- `bleedingtooth.defenses` includes both `apply-bt-security-patches` and
+  `enforce-bt-enable-on-demand`. Defense relationship is consistent across
+  §05, §06, and the structured `attacks.yaml`.
 
-- §05 `bluffs` YAML entry lists `apply-bt-security-patches`,
-  `prefer-lesc-pairing`, and `enforce-min-key-entropy`. §06's treatment of
-  `enforce-min-key-entropy` notes that a key-size floor only "partially
-  constrains the attack space" for BLUFFS — the primary BLUFFS fix is the
-  session-RAND uniqueness patch, which falls under `apply-bt-security-patches`.
-  The `enforce-min-key-entropy` → BLUFFS relationship in `attacks.yaml` is
-  technically valid but the description could overstate how much that defense
-  alone accomplishes. Flagged for §05 maintainer review; §06 text correctly
-  notes this as partial.
+- `bluffs.defenses` lists `apply-bt-security-patches` first (the primary fix:
+  session-RAND uniqueness errata) and includes `prefer-lesc-pairing` and
+  `enforce-min-key-entropy` as partial mitigations. The schema treats the
+  `defenses` array as a set, not a ranking; ordering signals primacy. §06
+  text correctly characterizes `enforce-min-key-entropy` as partial.
 
-- `segment-ble-medical-devices` is listed in `attacks.yaml` only for
-  `sweyntooth`. §06 also notes its relevance to `injectable`
-  (proximity reduction). This is an addendum in §06 that is not reflected
-  in `attacks.yaml`. Flag for the user: the `injectable` entry's defenses
-  array could also include `segment-ble-medical-devices` if desired; §06
-  is not contradicting the YAML, merely extending the analysis.
+- `injectable.defenses` includes `segment-ble-medical-devices` (added
+  during the peer-review pass via attacks.yaml commit `21f9dd5`). Defense
+  relationship is consistent across §05, §06, and the YAML.

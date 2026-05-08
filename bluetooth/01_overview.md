@@ -32,7 +32,8 @@ radio systems:
   low-power sleep state.
 
 LE Audio, introduced in Core 5.2 (2020), extends LE with Isochronous
-Channels (CIS for unicast, BIS for broadcast), the LC3 codec, and the
+Channels (CIS for unicast, BIS for broadcast), the LC3 (Low Complexity
+Communication Codec) codec, and the
 Auracast broadcast audio profile. LE Audio enables hearing-aid
 synchronization, multi-stream audio, and large-scale audio broadcast
 (Auracast) — all over LE `[ref:bt-core-5-4]`.
@@ -61,7 +62,7 @@ distributed across seven application areas:
   LE advertising-only (broadcaster) or Bluetooth Mesh. The SIG projects
   Bluetooth to be the dominant short-range protocol in connected-building
   applications through the forecast period `[ref:bt-sig-market-2024]`.
-- **Automotive** — in-vehicle infotainment hands-free profiles (HFP, A2DP)
+- **Automotive** — in-vehicle infotainment hands-free profiles (HFP — Hands-Free Profile; A2DP — Advanced Audio Distribution Profile)
   are predominantly BR/EDR; PEPS (passive entry/passive start) keyless
   access systems increasingly use LE, including LE Direction Finding (AoA)
   for centimeter-accurate positioning `[ref:bt-sig-market-2024]`.
@@ -152,9 +153,11 @@ additional authentication, making it a significant capability-disclosure
 surface `[ref:bt-core-5-4]`.
 
 **RFCOMM / OBEX (Vol 3 Part F; Vol 6 Part B)** — RFCOMM emulates RS-232
-serial over L2CAP (PSM 0x0003), carrying profiles such as HFP and SPP.
-OBEX provides an object-push layer used by FTP and OPP profiles
-`[ref:bt-core-5-4]`.
+serial over L2CAP (PSM 0x0003), carrying profiles such as HFP (Hands-Free)
+and SPP (Serial Port). OBEX (Object Exchange) provides an object-push layer
+used by FTP and OPP profiles `[ref:bt-core-5-4]`. AVRCP (Audio/Video
+Remote Control Profile), shown in the diagram above, rides L2CAP directly
+for media-control signaling between source and sink.
 
 ### LE stack
 

@@ -179,6 +179,7 @@ attacks:
       - "CVE-2017-1000250"
       - "CVE-2017-1000251"
       - "CVE-2017-8628"
+      - "CVE-2017-14315"
     defenses:
       - apply-bt-security-patches
       - enforce-bt-enable-on-demand
@@ -363,6 +364,7 @@ attacks:
       fixed_in: []
       vendor_products:
         - "All BLE devices using Channel Selection Algorithm 1 (pre-Core 5.0 or CSA1 fallback)"
+        - "CSA2 implementations retain partial injection risk per Garbelini et al. (NDSS 2021); CSA2 is harder but not immune"
     preconditions:
       - "Passive observation of CONNECT_IND PDU capturing Access Address, CRCInit, channel map, hop increment, SCA, and timing parameters"
       - "Low-latency tunable BLE transceiver capable of transmitting on computed next channel within connection interval"
@@ -525,6 +527,14 @@ attacks:
     name: "BLUFFS — Bluetooth BR/EDR Session Forward and Future Secrecy Failure"
     class: key-recovery
     severity: high
+    severity_rationale: >
+      NVD CVSS for CVE-2023-24023 is 6.8 (medium). The monograph elevates to
+      high based on the practical attack-surface impact: full session-key
+      compromise enables eavesdropping on every session of an affected pair
+      across BR/EDR Secure Connections, and the attack does not require prior
+      link-key knowledge. The CVSS metric understates the privacy impact for
+      always-on BR/EDR audio profiles (HFP, A2DP) where session traffic carries
+      private content continuously.
     first_disclosed:
       date: "2023-11-26"
       venue: "ACM SIGSAC Conference on Computer and Communications Security (CCS) 2023"
@@ -550,7 +560,7 @@ attacks:
       confidentiality: total
       integrity: none
       availability: none
-      privacy: none
+      privacy: total
     cves:
       - "CVE-2023-24023"
     defenses:

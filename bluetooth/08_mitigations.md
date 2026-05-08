@@ -845,60 +845,60 @@ counters; ◐ = partially counters; blank = does not apply.
 Caption: Mitigation × threat coverage matrix — read across rows to see what
 each mitigation addresses; read down columns to see what addresses each threat.
 
-**§05 attack ID abbreviations in column headers:** `knob`, `bias`, `tk` (ble-legacy-tk-recovery), `bborne` (blueborne), `btooth` (bleedingtooth), `brktooth` (braktooth), `swntooth` (sweyntooth), `inj` (injectable), `rpa-corr` (rpa-cross-payload-correlation), `findmy` (findmy-anon-tracking), `airtag` (airtag-stalking), `bluffs`, `btlejack`, `e0` (e0-cipher-deprecated).
+**§05 attack ID abbreviations in column headers:** `knob`, `bias`, `tk` (ble-legacy-tk-recovery), `bborne` (blueborne), `btooth` (bleedingtooth), `brktooth` (braktooth), `swntooth` (sweyntooth), `inj` (injectable), `rpa-corr` (rpa-cross-payload-correlation), `findmy` (findmy-anon-tracking), `airtag` (airtag-stalking), `bluffs`, `btlejack`, `e0` (e0-cipher-deprecated), `bsbj` (bluesnarf-bluejack-historical).
 
 **§07 failure-mode class abbreviations:** `C1` (LMP/LL controller parser), `C2` (pairing-protocol design), `C3` (host-stack memory-safety), `C4` (identifier-rotation inadequacy), `C5` (connection-state injection), `C6` (tracking-by-design), `C7` (cryptographic weakness historical).
 
-| Mitigation ID | Role | `knob` | `bias` | `tk` | `bborne` | `btooth` | `brktooth` | `swntooth` | `inj` | `rpa-corr` | `findmy` | `airtag` | `bluffs` | `btlejack` | `e0` | C1 | C2 | C3 | C4 | C5 | C6 | C7 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `vendor-memory-safe-firmware` | Vendor | | | | ◐ | ◐ | ✓ | ✓ | | | | | | | | ✓ | | ◐ | | | | |
-| `vendor-fuzz-testing` | Vendor | | | | ◐ | ◐ | ✓ | ✓ | | | | | | | | ✓ | | ◐ | | | | |
-| `vendor-cve-patch-sla` | Vendor | ◐ | ◐ | | ◐ | ◐ | ◐ | ◐ | | | | | ◐ | | | ◐ | ◐ | ◐ | | | | |
-| `vendor-constant-time-crypto` | Vendor | ◐ | ◐ | | | | | | | | | | ◐ | | ◐ | | ◐ | | | | | ◐ |
-| `vendor-csa2-default` | Vendor | | | | | | | | ✓ | | | | | ◐ | | | | | | ✓ | | |
-| `vendor-rpa-short-interval` | Vendor | | | | | | | | | ✓ | ◐ | ◐ | | | | | | | ✓ | | | |
-| `vendor-payload-rotation` | Vendor | | | | | | | | | ✓ | | | | | | | | | ✓ | | | |
-| `vendor-ead-default` | Vendor | | | | | | | | | ✓ | | | | | | | | | ✓ | | | |
-| `vendor-mesh-private-beacon` | Vendor | | | | | | | | | ◐ | | | | | | | | | ◐ | | | |
-| `vendor-qdid-chipset-disclosure` | Vendor | ◐ | ◐ | | ◐ | ◐ | ◐ | ◐ | | | | | ◐ | | | ◐ | ◐ | ◐ | | | | |
-| `integrator-bt-off-by-default` | Integrator | | | | ✓ | ✓ | ✓ | ✓ | | | | | | | | ✓ | | ✓ | | | | |
-| `integrator-no-lesc-downgrade` | Integrator | ◐ | ◐ | ✓ | | | | | | | | | ◐ | | ◐ | | ✓ | | | | | ◐ |
-| `integrator-generic-names` | Integrator | | | | | | | | | ✓ | | | | | | | | | ✓ | | ◐ | |
-| `integrator-dult-inclusion` | Integrator | | | | | | | | | | ✓ | ✓ | | | | | | | | | ✓ | |
-| `integrator-patch-sla-contract` | Integrator | ◐ | ◐ | | ◐ | ◐ | ◐ | ◐ | | | | | ◐ | | | ◐ | ◐ | ◐ | | | | |
-| `integrator-hci-extension-lockdown` | Integrator | | | | ◐ | ◐ | | | | | | | | | | ◐ | | ◐ | | | | |
-| `integrator-addr-offset-discipline` | Integrator | | | | | | | | | ◐ | | | | | | | | | ◐ | | | |
-| `integrator-privacy-impact-datasheet` | Integrator | | | | | | | | | ◐ | | ◐ | | | | | | | ◐ | | ◐ | |
-| `operator-bt-off-policy` | Operator | | | | ✓ | ✓ | ✓ | ✓ | | | | | | | | ✓ | | ✓ | | | | |
-| `operator-asset-register` | Operator | ◐ | ✓ | | ◐ | | ◐ | ◐ | ◐ | | | ◐ | | | | ◐ | ◐ | | | | ◐ | |
-| `operator-quarterly-repair` | Operator | ✓ | ✓ | | | | | | | ◐ | | | ✓ | | | ◐ | ✓ | | ◐ | | | |
-| `operator-faraday-shielding` | Operator | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | | | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | ✓ | | ✓ |
-| `operator-patch-sla-tracking` | Operator | ✓ | ✓ | | ✓ | ✓ | ✓ | ✓ | | | | | ✓ | | | ✓ | ✓ | ✓ | | | | |
-| `operator-tscm-ble-scanning` | Operator | ◐ | ◐ | | ◐ | | ◐ | ◐ | ◐ | ◐ | ◐ | ✓ | | ◐ | | ◐ | | | ◐ | | ✓ | |
-| `operator-medical-device-segmentation` | Operator | | | ◐ | | | | ✓ | ✓ | | | | | | | | | | | ✓ | | |
-| `operator-hci-mdm-restriction` | Operator | | | | ✓ | ✓ | | | | | | | | | | ◐ | | ✓ | | | | |
-| `operator-approved-device-list` | Operator | | ✓ | | ◐ | | ◐ | | | | | ◐ | | | | ◐ | ✓ | | | | ◐ | |
-| `enduser-bt-off-habit` | End-user | | | | ✓ | ✓ | ✓ | ✓ | | | | | | | | ✓ | | ✓ | | | | |
-| `enduser-os-updates` | End-user | ◐ | ◐ | | ✓ | ✓ | ◐ | ◐ | | | | | ◐ | | | ◐ | ◐ | ✓ | | | | |
-| `enduser-tracker-detection` | End-user | | | | | | | | | | ✓ | ✓ | | | | | | | | | ✓ | |
-| `enduser-no-unknown-pairing` | End-user | | ◐ | ◐ | | | | | | | | | | | | | ◐ | | | | | |
-| `enduser-bond-cleanup` | End-user | | ✓ | | | | | | | | | | | | | | ✓ | | | | | |
-| `enduser-generic-names` | End-user | | | | | | | | | ✓ | | | | | | | | | ✓ | | | |
-| `enduser-bt-off-sensitive` | End-user | | | | ✓ | ✓ | ✓ | ✓ | | | | | | | | ✓ | | ✓ | | | | |
-| `reg-sig-fuzz-gate` | Regulator | | | | ◐ | ◐ | ✓ | ✓ | | | | | | | | ✓ | | ◐ | | | | |
-| `reg-sig-legacy-deprecation` | Regulator | ◐ | | ✓ | | | | | | | | | ◐ | | ◐ | | ✓ | | | | | ◐ |
-| `reg-sig-mitm-mandate` | Regulator | | | ✓ | | | | | | | | | | | | | ✓ | | | | | |
-| `reg-nist-bt-guidance` | Regulator | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ |
-| `reg-nist-dult-measurement` | Regulator | | | | | | | | | | ◐ | ✓ | | | | | | | | | ✓ | |
-| `reg-fcc-fuzz-cert` | Regulator | | | | ◐ | ◐ | ✓ | ✓ | | | | | | | | ✓ | | ◐ | | | | |
-| `reg-dot-dult-mandate` | Regulator | | | | | | | | | | ✓ | ✓ | | | | | | | | | ✓ | |
-| `reg-cisa-parser-advisories` | Regulator | | | | ◐ | ◐ | ✓ | ✓ | | | | | | | | ✓ | | ◐ | | | | |
-| `reg-ftc-dult-enforcement` | Regulator | | | | | | | | | | ◐ | ✓ | | | | | | | | | ✓ | |
-| `reg-etsi-en303645-bt-annex` | Regulator | | | ◐ | ◐ | | ◐ | ◐ | | ◐ | | ◐ | | | | ◐ | ◐ | | ◐ | | ◐ | |
-| `adv-dult-mandate-advocacy` | Advocacy | | | | | | | | | | ✓ | ✓ | | | | | | | | | ✓ | |
-| `adv-patch-transparency` | Advocacy | ◐ | ◐ | | ◐ | ◐ | ◐ | ◐ | | | | | ◐ | | | ◐ | ◐ | ◐ | | | | |
-| `adv-privacy-disclosure-parity` | Advocacy | | | | | | | | | ◐ | | ◐ | | | | | | | ◐ | | ◐ | |
-| `adv-measurement-research-funding` | Advocacy | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | | ◐ | ◐ | ◐ | ◐ | | | ◐ | ◐ | ◐ | ◐ | | ◐ | |
-| `adv-sig-engagement` | Advocacy | ◐ | ◐ | ◐ | | | ◐ | ◐ | | ◐ | | ◐ | ◐ | | | ◐ | ◐ | | ◐ | | ◐ | |
-| `adv-ietf-cross-protocol` | Advocacy | | | | | | | | | ✓ | | | | | | | | | ✓ | | | |
-| `adv-stalkerware-litigation` | Advocacy | | | | | | | | | | | ✓ | | | | | | | | | ✓ | |
+| Mitigation ID | Role | `knob` | `bias` | `tk` | `bborne` | `btooth` | `brktooth` | `swntooth` | `inj` | `rpa-corr` | `findmy` | `airtag` | `bluffs` | `btlejack` | `e0` | `bsbj` | C1 | C2 | C3 | C4 | C5 | C6 | C7 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `vendor-memory-safe-firmware` | Vendor | | | | ◐ | ◐ | ✓ | ✓ | | | | | | | | | ✓ | | ◐ | | | | |
+| `vendor-fuzz-testing` | Vendor | | | | ◐ | ◐ | ✓ | ✓ | | | | | | | | | ✓ | | ◐ | | | | |
+| `vendor-cve-patch-sla` | Vendor | ◐ | ◐ | | ◐ | ◐ | ◐ | ◐ | | | | | ◐ | | | ◐ | ◐ | ◐ | ◐ | | | | |
+| `vendor-constant-time-crypto` | Vendor | ◐ | ◐ | | | | | | | | | | ◐ | | ◐ | | | ◐ | | | | | ◐ |
+| `vendor-csa2-default` | Vendor | | | | | | | | ✓ | | | | | ◐ | | | | | | | ✓ | | |
+| `vendor-rpa-short-interval` | Vendor | | | | | | | | | ✓ | ◐ | ◐ | | | | | | | | ✓ | | | |
+| `vendor-payload-rotation` | Vendor | | | | | | | | | ✓ | | | | | | | | | | ✓ | | | |
+| `vendor-ead-default` | Vendor | | | | | | | | | ✓ | | | | | | | | | | ✓ | | | |
+| `vendor-mesh-private-beacon` | Vendor | | | | | | | | | ◐ | | | | | | | | | | ◐ | | | |
+| `vendor-qdid-chipset-disclosure` | Vendor | ◐ | ◐ | | ◐ | ◐ | ◐ | ◐ | | | | | ◐ | | | | ◐ | ◐ | ◐ | | | | |
+| `integrator-bt-off-by-default` | Integrator | | | | ✓ | ✓ | ✓ | ✓ | | | | | | | | ✓ | ✓ | | ✓ | | | | |
+| `integrator-no-lesc-downgrade` | Integrator | ◐ | ◐ | ✓ | | | | | | | | | ◐ | | ◐ | | | ✓ | | | | | ◐ |
+| `integrator-generic-names` | Integrator | | | | | | | | | ✓ | | | | | | | | | | ✓ | | ◐ | |
+| `integrator-dult-inclusion` | Integrator | | | | | | | | | | ✓ | ✓ | | | | | | | | | | ✓ | |
+| `integrator-patch-sla-contract` | Integrator | ◐ | ◐ | | ◐ | ◐ | ◐ | ◐ | | | | | ◐ | | | | ◐ | ◐ | ◐ | | | | |
+| `integrator-hci-extension-lockdown` | Integrator | | | | ◐ | ◐ | | | | | | | | | | | ◐ | | ◐ | | | | |
+| `integrator-addr-offset-discipline` | Integrator | | | | | | | | | ◐ | | | | | | | | | | ◐ | | | |
+| `integrator-privacy-impact-datasheet` | Integrator | | | | | | | | | ◐ | | ◐ | | | | | | | | ◐ | | ◐ | |
+| `operator-bt-off-policy` | Operator | | | | ✓ | ✓ | ✓ | ✓ | | | | | | | | ✓ | ✓ | | ✓ | | | | |
+| `operator-asset-register` | Operator | ◐ | ✓ | | ◐ | | ◐ | ◐ | ◐ | | | ◐ | | | | | ◐ | ◐ | | | | ◐ | |
+| `operator-quarterly-repair` | Operator | ✓ | ✓ | | | | | | | ◐ | | | ✓ | | | | ◐ | ✓ | | ◐ | | | |
+| `operator-faraday-shielding` | Operator | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | | | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | ✓ | | ✓ |
+| `operator-patch-sla-tracking` | Operator | ✓ | ✓ | | ✓ | ✓ | ✓ | ✓ | | | | | ✓ | | | | ✓ | ✓ | ✓ | | | | |
+| `operator-tscm-ble-scanning` | Operator | ◐ | ◐ | | ◐ | | ◐ | ◐ | ◐ | ◐ | ◐ | ✓ | | ◐ | | | ◐ | | | ◐ | | ✓ | |
+| `operator-medical-device-segmentation` | Operator | | | ◐ | | | | ✓ | ✓ | | | | | | | | | | | | ✓ | | |
+| `operator-hci-mdm-restriction` | Operator | | | | ✓ | ✓ | | | | | | | | | | | ◐ | | ✓ | | | | |
+| `operator-approved-device-list` | Operator | | ✓ | | ◐ | | ◐ | | | | | ◐ | | | | | ◐ | ✓ | | | | ◐ | |
+| `enduser-bt-off-habit` | End-user | | | | ✓ | ✓ | ✓ | ✓ | | | | | | | | | ✓ | | ✓ | | | | |
+| `enduser-os-updates` | End-user | ◐ | ◐ | | ✓ | ✓ | ◐ | ◐ | | | | | ◐ | | | | ◐ | ◐ | ✓ | | | | |
+| `enduser-tracker-detection` | End-user | | | | | | | | | | ✓ | ✓ | | | | | | | | | | ✓ | |
+| `enduser-no-unknown-pairing` | End-user | | ◐ | ◐ | | | | | | | | | | | | | | ◐ | | | | | |
+| `enduser-bond-cleanup` | End-user | | ✓ | | | | | | | | | | | | | | | ✓ | | | | | |
+| `enduser-generic-names` | End-user | | | | | | | | | ✓ | | | | | | | | | | ✓ | | | |
+| `enduser-bt-off-sensitive` | End-user | | | | ✓ | ✓ | ✓ | ✓ | | | | | | | | | ✓ | | ✓ | | | | |
+| `reg-sig-fuzz-gate` | Regulator | | | | ◐ | ◐ | ✓ | ✓ | | | | | | | | | ✓ | | ◐ | | | | |
+| `reg-sig-legacy-deprecation` | Regulator | ◐ | | ✓ | | | | | | | | | ◐ | | ◐ | | | ✓ | | | | | ◐ |
+| `reg-sig-mitm-mandate` | Regulator | | | ✓ | | | | | | | | | | | | | | ✓ | | | | | |
+| `reg-nist-bt-guidance` | Regulator | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | | ◐ | | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| `reg-nist-dult-measurement` | Regulator | | | | | | | | | | ◐ | ✓ | | | | | | | | | | ✓ | |
+| `reg-fcc-fuzz-cert` | Regulator | | | | ◐ | ◐ | ✓ | ✓ | | | | | | | | | ✓ | | ◐ | | | | |
+| `reg-dot-dult-mandate` | Regulator | | | | | | | | | | ✓ | ✓ | | | | | | | | | | ✓ | |
+| `reg-cisa-parser-advisories` | Regulator | | | | ◐ | ◐ | ✓ | ✓ | | | | | | | | | ✓ | | ◐ | | | | |
+| `reg-ftc-dult-enforcement` | Regulator | | | | | | | | | | ◐ | ✓ | | | | | | | | | | ✓ | |
+| `reg-etsi-en303645-bt-annex` | Regulator | | | ◐ | ◐ | | ◐ | ◐ | | ◐ | | ◐ | | | | | ◐ | ◐ | | ◐ | | ◐ | |
+| `adv-dult-mandate-advocacy` | Advocacy | | | | | | | | | | ✓ | ✓ | | | | | | | | | | ✓ | |
+| `adv-patch-transparency` | Advocacy | ◐ | ◐ | | ◐ | ◐ | ◐ | ◐ | | | | | ◐ | | | | ◐ | ◐ | ◐ | | | | |
+| `adv-privacy-disclosure-parity` | Advocacy | | | | | | | | | ◐ | | ◐ | | | | | | | | ◐ | | ◐ | |
+| `adv-measurement-research-funding` | Advocacy | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | | ◐ | ◐ | ◐ | ◐ | | | | ◐ | ◐ | ◐ | ◐ | | ◐ | |
+| `adv-sig-engagement` | Advocacy | ◐ | ◐ | ◐ | | | ◐ | ◐ | | ◐ | | ◐ | ◐ | | | | ◐ | ◐ | | ◐ | | ◐ | |
+| `adv-ietf-cross-protocol` | Advocacy | | | | | | | | | ✓ | | | | | | | | | | ✓ | | | |
+| `adv-stalkerware-litigation` | Advocacy | | | | | | | | | | | ✓ | | | | | | | | | | ✓ | |

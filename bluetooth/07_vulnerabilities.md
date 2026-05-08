@@ -30,12 +30,13 @@ cells are blank where no authoritative score has been assigned.
 | CVE-2017-1000250 | BlueBorne Linux SDP info-leak | 6.3 | 2017 | Linux BlueZ (pre-kernel 4.14 patches) |
 | CVE-2017-1000251 | BlueBorne Linux L2CAP stack overflow | 8.0 | 2017 | Linux BlueZ (pre-kernel 4.14 patches) |
 | CVE-2017-8628 | BlueBorne Windows BNEP spoofing | 8.1 | 2017 | Windows (pre-MS17-025) |
+| CVE-2017-14315 | BlueBorne iOS AudioBluetooth RCE | 9.8 | 2017 | iOS pre-iOS 10 (patched before public disclosure) |
 | CVE-2020-12351 | BleedingTooth A2MP type confusion | 8.3 | 2020 | Linux BlueZ (pre-kernel 5.9) |
 | CVE-2020-12352 | BleedingTooth HCI stack info-leak | 5.3 | 2020 | Linux BlueZ (pre-kernel 5.9) |
 | CVE-2020-24490 | BleedingTooth AUX_ADV_IND heap overflow | 7.0 | 2020 | Linux BlueZ with extended advertising enabled |
 | CVE-2021-28139 | BrakTooth ESP32 SCO LMP overwrite | 8.4 | 2021 | Espressif ESP32 |
 | CVE-2021-28136 | BrakTooth ESP32 LMP crash | 6.5 | 2021 | Espressif ESP32 |
-| CVE-2021-34144 | BrakTooth Qualcomm LMP assertion | 6.5 | 2021 | Qualcomm WCN3990/WCN3998 |
+| CVE-2021-34144 | BrakTooth Intel AX200 truncated LMP_name_req | 6.5 | 2021 | Intel AX200 |
 | CVE-2019-17517 | SweynTooth TI CC2640R2 L2CAP overflow | 8.8 | 2019 | Texas Instruments CC2640R2 |
 | CVE-2019-17519 | SweynTooth NXP KW41Z LL crash | 6.5 | 2019 | NXP KW41Z |
 | CVE-2019-17520 | SweynTooth Dialog DA14585 LL deadlock | 6.5 | 2019 | Dialog DA14585/586 |
@@ -109,8 +110,8 @@ interoperability, not security.
   `[ref:garbelini2021braktooth]`
 - `CVE-2021-28136` — BrakTooth: Espressif ESP32 crash via duplicate LMP_io_capability_req
   PDU sequence; denial of service. `[ref:garbelini2021braktooth]`
-- `CVE-2021-34144` — BrakTooth: Qualcomm WCN3990/WCN3998 assertion failure via
-  LMP feature request during active connection. `[ref:garbelini2021braktooth]`
+- `CVE-2021-34144` — BrakTooth: Intel AX200 crash via truncated LMP_name_req
+  response during pairing window. `[ref:garbelini2021braktooth]`
 - `CVE-2019-17517` — SweynTooth: Texas Instruments CC2640R2 L2CAP length field
   overflow via malformed CONNECT_IND; packet heap overflow. `[ref:garbelini2020sweyntooth]`
 - `CVE-2019-17519` — SweynTooth: NXP KW41Z crash via out-of-spec connection
@@ -222,9 +223,9 @@ path in BlueZ that had no equivalent in the pre-5.0 code base
 
 The correction path (memory-safe language rewrite, or pervasive use of
 sanitizers and bounds annotations) is architecturally expensive and has not
-been completed in any major OS Bluetooth stack as of 2026-05-07.
-`<TODO: confirm whether Linux BlueZ has formalized a Rust rewrite effort
-post-2024; search for LKML thread or kernel commit referencing bt-rust.>`
+been completed in any major OS Bluetooth stack as of 2026-05-08. No
+formalized Rust rewrite of Linux BlueZ has been announced as of this
+writing; sanitizer-and-fuzz hardening is the realistic incremental path.
 
 **CVEs in this class:**
 
@@ -244,6 +245,9 @@ post-2024; search for LKML thread or kernel commit referencing bt-rust.>`
   context. `[ref:seri2017blueborne]`
 - `CVE-2017-8628` — BlueBorne Windows: Windows Bluetooth driver BNEP spoofing
   vulnerability enabling man-in-the-middle; information disclosure. `[ref:seri2017blueborne]`
+- `CVE-2017-14315` — BlueBorne iOS: AppleAudioBluetooth heap overflow via
+  malformed LEAP audio packet; remote code execution. Patched silently
+  pre-iOS 10 release before public disclosure. `[ref:seri2017blueborne]`
 - `CVE-2020-12351` — BleedingTooth Linux: BlueZ A2MP (AMP Manager Protocol)
   type confusion via malformed L2CAP SDU before A2MP channel establishment;
   heap write-what-where primitive in kernel context; RCE. `[ref:nguyen2020bleedingtooth]`

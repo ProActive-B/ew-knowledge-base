@@ -53,6 +53,10 @@
           "type": "string",
           "enum": ["critical", "high", "medium", "low", "informational"]
         },
+        "severity_rationale": {
+          "type": "string",
+          "description": "Optional. Explains why severity diverges from authoritative scoring (e.g., NVD CVSS) when it does."
+        },
         "first_disclosed": {
           "type": "object",
           "additionalProperties": false,
