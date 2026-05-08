@@ -365,9 +365,10 @@ recommended NIST publication gap.
 in the protected envelope (SL1).** Persistent named devices in the inner
 security perimeter are the primary anomaly-detection surface: an unrecognized
 persistent emitter indicates either an unapproved device or a rogue emitter.
-The operational rule `BT-PERSISTENT-NAMED-IN-SL1` implements this detection
-in the SMET specialist runner; the underlying requirement is a maintained
-register against which observations can be compared. The register should
+A persistent-named-device detection rule (cataloged here as
+`BT-PERSISTENT-NAMED-IN-SL1`) is one operational realization of this
+defense; the underlying requirement is a maintained register against which
+observations can be compared. The register should
 include BD_ADDR or LE address (for public/random-static devices), device
 class, last verified patch state, and responsible owner. **Why:** Enables
 detection of BIAS-class impersonation `[ref:antonioli2020bias]` (unexpected
@@ -428,9 +429,10 @@ profiles (rule `BT-TRACKER-NAME`), and medical-device class advertisements
 that reveal occupant health information (rule `BT-MEDICAL-DEVICE`). Scanning
 should be scheduled in addition to continuous passive monitoring because some
 Class 5 and Class 6 attacks produce transient signatures. **Why:** Provides
-the detection complement to access control; enables all of the operational
-rules in `tools/rules/bluetooth.yaml`. **Cost:** Medium (tooling and
-expertise; lower with the SMET specialist runner). **Standards-body hook:**
+the detection complement to access control; enables the operational
+detection rule set referenced throughout this section. **Cost:** Medium
+(tooling and expertise; lower where a maintained rule library is available).
+**Standards-body hook:**
 `tscm-ble-scanning` defense (§06); SC-43 (Usage Restrictions) applies to
 medical-device RF in the protected envelope.
 
