@@ -2,12 +2,12 @@
 
 | | |
 |---|---|
-| Version | v0.1.0 |
-| Last updated | 2026-05-07 |
+| Version | v0.1.1 |
+| Last updated | 2026-05-08 |
 | Authoring specialist | rf-bluetooth-specialist |
 | Peer reviewer | rf-protocol-vuln-specialist |
 | Format / citation enforcer | ew-monograph-author |
-| Status | peer-review |
+| Status | accepted |
 
 ## Executive summary
 
@@ -81,6 +81,7 @@ Bibliography: [`references.bib`](references.bib).
 - 2026-05-07: §07 drafted by rf-bluetooth-specialist, 20 CVEs cataloged, 7 failure-mode classes, 14 distinct citations, 1 open TODO.
 - 2026-05-07: §08 drafted by rf-bluetooth-specialist, 50 recommendations across 6 roles (10 vendor, 8 integrator, 9 operator, 7 end-user, 9 regulator/standards-body, 7 advocacy), matrix with 49 rows × 21 columns, 0 open TODOs.
 - 2026-05-07: §09 drafted by rf-bluetooth-specialist, 10 open questions, 12 distinct citations (bt-core-5-4, becker2019ble, ryan2013ble, antonioli2019knob, antonioli2020bias, antonioli2023bluffs, garbelini2021braktooth, garbelini2020sweyntooth, seri2017blueborne, heinrich2022airguard, dult-spec-2024, bt-sig-market-2024, bt-assigned-numbers, rfc7844), 10 open TODOs (one per open question). Bluetooth monograph v0.1.0 first-pass DRAFT complete.
+- 2026-05-08: peer-review pass complete (Path A). Content peer-review by rf-protocol-vuln-specialist + format/citation sweep by ew-monograph-author (audit trail in `_review/`). 3 MUST + 6 SHOULD + 3 NIT applied as commit `631e69d`. 4 v0.1.0 carry-forward TODOs all resolved or scoped to §09. Schema extended once (`severity_rationale` optional field). Vulns DB seed sync (separate workspace tree): SweynTooth CVE corrections, BlueBorne CVE additions, BrakTooth entry added; vulns.duckdb rebuilt. Status: drafting → peer-review → **accepted**. Version: v0.1.0 → **v0.1.1**.
 
 ## Maintainers
 

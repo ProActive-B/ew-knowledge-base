@@ -19,7 +19,7 @@ this work.
 
 | # | Protocol | Status |
 |---|---|---|
-| 1 | [Bluetooth (BR/EDR + LE + LE Audio)](bluetooth/) | scaffolded — pending authoring |
+| 1 | [Bluetooth (BR/EDR + LE + LE Audio)](bluetooth/) | **v0.1.1 accepted** (2026-05-08) |
 | 2 | TPMS (315/433 MHz) | queued |
 | 3 | Wi-Fi (802.11 + WPA2/3 + 802.11w/k/v/r) | queued |
 | 4 | Cellular (NR / LTE NAS, IMSI/SUPI/SUCI, paging) | queued |
