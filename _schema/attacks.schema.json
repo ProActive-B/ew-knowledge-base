@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/ew-knowledge-base/_schema/attacks.schema.json",
+  "$id": "https://github.com/ProActive-B/ew-knowledge-base/_schema/attacks.schema.json",
   "title": "EW Protocol attack catalog",
   "description": "Structured mirror of 05_attacks.md and 07_vulnerabilities.md. Validated by ../_tools/lint.py on every commit.",
   "type": "object",

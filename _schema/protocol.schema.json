@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/ew-knowledge-base/_schema/protocol.schema.json",
+  "$id": "https://github.com/ProActive-B/ew-knowledge-base/_schema/protocol.schema.json",
   "title": "EW Protocol monograph metadata",
   "description": "Top-level metadata describing one per-protocol monograph. Stored as the YAML frontmatter equivalent in the protocol's README.md or as a sibling protocol.yaml when frontmatter is awkward.",
   "type": "object",

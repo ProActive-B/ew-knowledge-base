@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/ew-knowledge-base/_schema/identifiers.schema.json",
+  "$id": "https://github.com/ProActive-B/ew-knowledge-base/_schema/identifiers.schema.json",
   "title": "EW Protocol identifier (leak) catalog",
   "description": "Structured mirror of 03_identifiers.md. One entry per uniquely-identifying field a passive or semi-passive observer can extract.",
   "type": "object",

@@ -9,8 +9,8 @@ authors:
 license:
   - CC-BY-4.0
   - Apache-2.0
-repository-code: 'https://example.invalid/ew-knowledge-base'
-url: 'https://example.invalid/ew-knowledge-base'
+repository-code: 'https://github.com/ProActive-B/ew-knowledge-base'
+url: 'https://github.com/ProActive-B/ew-knowledge-base'
 abstract: >-
   Per-protocol monographs documenting the radio-frequency electromagnetic-
   warfare attack surface of widely-deployed wireless protocols. Each monograph
