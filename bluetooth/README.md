@@ -2,12 +2,12 @@
 
 | | |
 |---|---|
-| Version | v0.1.0 (drafting) |
+| Version | v0.1.0 |
 | Last updated | 2026-05-07 |
 | Authoring specialist | rf-bluetooth-specialist |
 | Peer reviewer | rf-protocol-vuln-specialist |
 | Format / citation enforcer | ew-monograph-author |
-| Status | drafting |
+| Status | peer-review |
 
 ## Executive summary
 
@@ -80,6 +80,7 @@ Bibliography: [`references.bib`](references.bib).
 - 2026-05-07: §06 drafted by rf-bluetooth-specialist, 18 defenses (protocol 8, impl 5, operator 5, ecosystem 1 [dult-compliance with sub-defenses tracker-detection-policy and tscm-ble-scanning]), 13 distinct citations, 5 open TODOs, 0 defense-id mismatches with attacks.yaml flagged. 1 new BibTeX entry added (dult-spec-2024). 3 cross-section consistency flags raised (bleedingtooth missing enforce-bt-enable-on-demand in attacks.yaml; bluffs / enforce-min-key-entropy partial-coverage note; segment-ble-medical-devices not in injectable defenses array).
 - 2026-05-07: §07 drafted by rf-bluetooth-specialist, 20 CVEs cataloged, 7 failure-mode classes, 14 distinct citations, 1 open TODO.
 - 2026-05-07: §08 drafted by rf-bluetooth-specialist, 50 recommendations across 6 roles (10 vendor, 8 integrator, 9 operator, 7 end-user, 9 regulator/standards-body, 7 advocacy), matrix with 49 rows × 21 columns, 0 open TODOs.
+- 2026-05-07: §09 drafted by rf-bluetooth-specialist, 10 open questions, 12 distinct citations (bt-core-5-4, becker2019ble, ryan2013ble, antonioli2019knob, antonioli2020bias, antonioli2023bluffs, garbelini2021braktooth, garbelini2020sweyntooth, seri2017blueborne, heinrich2022airguard, dult-spec-2024, bt-sig-market-2024, bt-assigned-numbers, rfc7844), 10 open TODOs (one per open question). Bluetooth monograph v0.1.0 first-pass DRAFT complete.
 
 ## Maintainers
 
